@@ -23,21 +23,35 @@
   };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
+  /* нет фото — этикетка на их полотне: категория, название, фасовка */
+  function tagHTML(p) {
+    var pr = DD.price(p);
+    var sub = p.variants ? p.variants.map(function (v) { return '<span>' + esc(v.label) + '</span>'; }).join(' · ') : esc(pr.w || '');
+    return '<div class="ptag" role="img" aria-label="' + esc(p.name) + '"><span class="ptag__hole" aria-hidden="true"></span>' +
+      '<span class="ptag__cat">' + esc(CNAME[p.category] || '') + '</span>' +
+      '<span class="ptag__name' + (p.name.length > 18 ? ' ptag__name--long' : '') + '">' + esc(p.name) + '</span>' +
+      (sub ? '<span class="ptag__w">' + sub + '</span>' : '') +
+      '<span class="ptag__foot">Дом татарской продукции · Казань</span></div>';
+  }
+  DD.tagHTML = tagHTML;
+
   function cardHTML(p) {
     var pr = DD.price(p);
-    var imgs = p.images.slice(0, 2).map(function (src, i) {
+    var imgs = !p.images.length ? tagHTML(p) : p.images.slice(0, 2).map(function (src, i) {
       return '<img src="' + src + '" width="800" height="1067" alt="' + (i ? '' : esc(p.name)) + '" loading="lazy" decoding="async">';
     }).join('');
-    var vars = p.variants ? '<div class="vars" role="group" aria-label="Фасовка">' + p.variants.map(function (v, i) {
+    var many = p.variants && p.variants.length > 4; // много сортов — выбор только в окне товара
+    if (many) pr = { w: p.variants.length + ' ' + (p.variantsWord || 'вариантов'), text: 'от ' + DD.rub(DD.minPrice(p)), ask: false };
+    var vars = p.variants && !many ? '<div class="vars" role="group" aria-label="Фасовка">' + p.variants.map(function (v, i) {
       return '<button type="button" data-var="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(v.label) + '</button>';
     }).join('') + '</div>' : '';
     return '<li class="card" data-id="' + p.id + '" data-cat="' + p.category + '" style="--c:var(--' + (TONE[p.category] || 'rose') + ')">' +
       '<div class="card__lift">' +
-        '<div class="card__ph"><div class="card__frame">' + imgs + '</div></div>' +
+        '<div class="card__ph"><div class="card__frame' + (p.images.length ? '' : ' card__frame--tag') + '">' + imgs + '</div></div>' +
         '<div class="card__body">' +
           '<h3 class="card__name"><button type="button" data-open aria-haspopup="dialog">' + esc(p.name) + '</button></h3>' +
           '<p class="card__short">' + esc(p.short) + '</p>' + vars +
-          '<p class="card__meta">' + (pr.w && !p.variants ? '<span class="card__w">' + esc(pr.w) + '</span>' : '') +
+          '<p class="card__meta">' + (pr.w && (!p.variants || many) ? '<span class="card__w">' + esc(pr.w) + '</span>' : '') +
           '<span class="card__price' + (pr.ask ? ' card__price--ask' : '') + '" data-price>' + esc(pr.text) + '</span></p>' +
           '<span class="card__more" aria-hidden="true">Подробнее</span>' +
         '</div>' +
@@ -112,6 +126,7 @@
   function setMedia(p, i) {
     var media = $('[data-d-media]', drawer), thumbs = $$('[data-d-thumbs] button', drawer);
     var list = mediaList(p), m = list[i];
+    if (!m) { media.innerHTML = '<div class="drawer__tag">' + tagHTML(p) + '</div>'; return; }
     thumbs.forEach(function (b, k) { b.setAttribute('aria-current', k === i ? 'true' : 'false'); });
     media.innerHTML = m.video
       ? '<video src="' + m.video + '" poster="' + m.poster + '" muted loop playsinline autoplay aria-label="' + esc(p.name) + ' — видео"></video>'
@@ -137,6 +152,7 @@
     if (!p) return;
     curP = p; opener = from || document.activeElement;
     $('[data-d-cat]', drawer).textContent = CNAME[p.category] || '';
+    drawer.setAttribute('data-cat', p.category);
     $('[data-d-title]', drawer).textContent = p.name;
     $('[data-d-desc]', drawer).textContent = p.description;
     $('[data-d-note]', drawer).textContent = p.priceNote || '';
@@ -224,7 +240,7 @@
         $$('[data-dvar]', drawer).forEach(function (b) { b.setAttribute('aria-pressed', b === dv ? 'true' : 'false'); });
         fillPrice(curP);
         var card = grid.querySelector('[data-id="' + curP.id + '"]');
-        if (card) {
+        if (card && curP.variants.length <= 4) {
           $('[data-price]', card).textContent = DD.price(curP).text;
           $$('[data-var]', card).forEach(function (b) { b.setAttribute('aria-pressed', +b.getAttribute('data-var') === chosen[curP.id] ? 'true' : 'false'); });
         }
@@ -242,7 +258,7 @@
     window.addEventListener('load', shelves);
     shelves();
 
-    DD.catalog = { filter: function (cat) { filter(cat || 'all'); }, open: open };
+    DD.catalog = { filter: function (cat, opts) { filter(cat || 'all', opts); if (opts && opts.instant && window.ScrollTrigger) ScrollTrigger.refresh(); }, open: open };
   }
 
   DD.on(55, 'catalog', init);

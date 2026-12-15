@@ -75,8 +75,9 @@
       if (!el) return;
       e.preventDefault();
       if (DD.menuOpen) DD.closeMenu();
+      // сначала фильтр (каталог меняет высоту), потом прокрутка — иначе цель съезжает
+      if (a.hasAttribute('data-goto-cat') && DD.catalog) DD.catalog.filter(a.getAttribute('data-goto-cat'), { instant: true });
       DD.scrollTo(id === '#top' ? 0 : el);
-      if (a.hasAttribute('data-goto-cat') && DD.catalog) DD.catalog.filter(a.getAttribute('data-goto-cat'));
     });
   }
 

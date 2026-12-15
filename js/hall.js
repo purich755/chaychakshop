@@ -64,8 +64,9 @@
     go.addEventListener('click', function () {
       var zone = cur;
       hide();
-      if (DD.catalog) DD.catalog.filter(zone);
-      DD.scrollTo('#katalog');
+      // фильтр мгновенно: каталог сразу получает итоговую высоту, и прокрутка не промахивается
+      if (DD.catalog) DD.catalog.filter(zone, { instant: true });
+      requestAnimationFrame(function () { DD.scrollTo('#katalog'); });
     });
     document.addEventListener('click', function (e) { if (!card.hidden && !e.target.closest('[data-budcard], [data-bud], [data-zone]')) hide(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !card.hidden) hide(); });

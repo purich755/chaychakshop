@@ -11,9 +11,10 @@
   /* ---------- подбор ---------- */
   function fits(p, budget) {
     var m = DD.minPrice(p), max = p.variants ? Math.max.apply(null, p.variants.map(function (v) { return v.price; })) : p.price;
-    if (budget === 'high') return p.category === 'chests';
+    if (!p.images.length) return false; // в подборке — только то, что можно показать на фото
+    if (budget === 'high') return p.budget === 'high';
     if (m == null) return false; // без цены в бюджетных вариантах не участвуют
-    if (p.category === 'chests') return false;
+    if (p.budget === 'high') return false;
     if (budget === 'low') return m <= 500;
     return max >= 500 && m <= 1500;
   }
@@ -44,7 +45,7 @@
       empty.hidden = true; actions.hidden = false;
       list.innerHTML = res.map(function (p) {
         var pr = DD.price(p, 0);
-        return '<li class="gift__item" style="--c:var(--' + ({ tea: 'sky', sweets: 'rose', honey: 'lime', drinks: 'mint', chests: 'lilac', souvenirs: 'sky' }[p.category]) + ')">' +
+        return '<li class="gift__item" style="--c:var(--' + ({ tea: 'sky', sweets: 'rose', honey: 'lime', drinks: 'mint', meat: 'rose', chests: 'lilac', gifts: 'lime', souvenirs: 'sky' }[p.category]) + ')">' +
           '<div class="card__ph"><div class="card__frame"><img src="' + p.images[0] + '" alt="' + esc(p.name) + '" width="800" height="1067" loading="lazy"></div></div>' +
           '<h3>' + esc(p.name) + '</h3><p class="gift__why">' + esc(p.gift) + '</p>' +
           '<p class="card__meta"><span class="card__price' + (pr.ask ? ' card__price--ask' : '') + '">' + esc(pr.text) + '</span></p>' +
@@ -61,7 +62,7 @@
   }
 
   /* ---------- сундук: открывается настоящими кадрами из роликов магазина ---------- */
-  var STRIP = ['chak-chak', 'chay-bogatyh-tatar', 'kazanskiy-chay', 'sbiten', 'myod', 'urbech', 'blue-tea', 'shokolad-kuchtenech', 'findi', 'pryaniki', 'kotik-brelok', 'magnit', 'tarelka'];
+  var STRIP = ['chak-chak', 'chay-bogatyh-tatar', 'kazanskiy-chay', 'sbiten', 'myod', 'urbech', 'blue-tea', 'shcherbet', 'chay-milli', 'findi', 'pryaniki', 'kotik-brelok', 'magnit', 'tarelka'];
   // n — кадров в img/chest-open/<dir>/ (см. tools/build-chest-open.mjs); inside — дно открытого сундука на последнем кадре, % кадра;
   // sink — какую часть гостинца прячет передняя стенка
   // у каждого сундука — своё видео открытия (ролики владельца, без обшивки): VIP — 25-01, Ханский — 11-01, Сөембикә — пост 267

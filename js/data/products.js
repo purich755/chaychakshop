@@ -1,17 +1,19 @@
 /* Каталог «Дома татарской продукции».
-   Один товар — одна запись. Как перенести данные из Excel — в README.md.
+   Цены и фасовки — по прайсу владельца «ЦЕНЫ ЧайЧак.xlsx» (15.12.2026). Один товар — одна запись.
 
    id         латиница через дефис, совпадает с именем фото: img/products/<id>-1.webp
-   category   tea | sweets | honey | drinks | chests | souvenirs
+   category   tea | sweets | honey | drinks | meat | chests | gifts | souvenirs
    name       название как на полке
    short      одна строка для карточки
-   description  2–3 предложения для окна товара — только то, что видно на упаковке
+   description  2–3 предложения для окна товара — только то, что видно на упаковке или сказано владельцем
    weight     «75 г», «250 мл» или null
    price      число в рублях или null → «цену подскажем в магазине»
    priceFrom  true → «от 390 ₽»
    priceNote  дополнительная строка под ценой
-   variants   [{ label: '200 г', price: 200 }] — переключатель фасовки в карточке
-   images     пути к фото 800 px; крупные (1400 px) лежат в img/products/large/, превью (360 px) — в img/products/thumb/
+   variants   [{ label: '200 г', price: 250 }] — фасовка или сорт; больше четырёх — выбор только в окне товара,
+              в карточке «8 сортов · от 300 ₽» (слово — variantsWord)
+   images     пути к фото 800 px; крупные (1400 px) — img/products/large/, превью (360 px) — img/products/thumb/.
+              Пустой список → карточка-бирка на полотне (фото пока нет)
    video      необязательный ролик для окна товара
    featured   true → крупная карточка в «Все»
    for        кому подходит (для подборщика): mom | colleague | friend | kid | self
@@ -21,10 +23,12 @@
 window.CATEGORIES = [
   { id: 'all', name: 'Все', tone: 'paper' },
   { id: 'tea', name: 'Чай', tone: 'sky' },
-  { id: 'sweets', name: 'Чак-чак и сладости', tone: 'rose' },
+  { id: 'sweets', name: 'Сладости', tone: 'rose' },
   { id: 'honey', name: 'Мёд и урбеч', tone: 'lime' },
   { id: 'drinks', name: 'Напитки', tone: 'mint' },
-  { id: 'chests', name: 'Сундуки и наборы', tone: 'lilac' },
+  { id: 'meat', name: 'Казылык и суджук', tone: 'rose' },
+  { id: 'chests', name: 'Сундуки', tone: 'lilac' },
+  { id: 'gifts', name: 'Подарочные наборы', tone: 'lime' },
   { id: 'souvenirs', name: 'Сувениры', tone: 'sky' },
 ];
 
@@ -34,13 +38,24 @@ window.CATEGORIES = [
     for (var i = 1; i <= n; i++) out.push('img/products/' + id + '-' + i + '.webp');
     return out;
   };
+  var none = [];
 
   window.PRODUCTS = [
     // ——— Чай ———
-    { id: 'chay-bogatyh-tatar', category: 'tea', name: 'Чай Богатых Татар', short: 'Травяной купаж в чёрной пачке с золотом',
-      description: 'Травяной купаж в подарочной чёрной пачке с золотыми буквами. Через окошко видно сам чай — пачку не нужно упаковывать, она уже нарядная.',
+    { id: 'chay-bogatyh-tatar', category: 'tea', name: 'Чай Богатых Татар', short: 'Чёрный чай с травами в пачке с золотом',
+      description: 'Крупнолистовой чёрный чай с листьями смородины и брусники, мятой, чабрецом, душицей, липой и ромашкой. Подарочная чёрная пачка с золотыми буквами — упаковывать не нужно.',
       weight: '75 г', price: 400, images: p('chay-bogatyh-tatar', 2), video: 'video/chay-bogatyh-tatar.mp4',
       featured: true, for: ['mom', 'colleague', 'self'], budget: 'low', gift: 'Нарядная пачка — подарок без обёртки' },
+    { id: 'chay-milli', category: 'tea', name: 'Чай «Милли»', short: 'Восемь сортов — от зелёного до улуна',
+      description: 'Чай «Милли» в чёрных пакетах с татарским орнаментом. Восемь сортов: зелёный, чёрный, чёрный «Кения», «Китай Премиум», улун, с чабрецом, татарский и чёрный с типсами «Кения».',
+      weight: null, price: 300,
+      variants: [{ label: 'Зелёный', price: 300 }, { label: 'Чёрный', price: 300 }, { label: 'Чёрный «Кения»', price: 300 }, { label: '«Китай Премиум»', price: 300 },
+        { label: 'Улун', price: 350 }, { label: 'С чабрецом', price: 350 }, { label: 'Татарский', price: 350 }, { label: 'Чёрный с типсами «Кения»', price: 350 }],
+      variantsWord: 'сортов', images: p('chay-milli', 1), for: ['mom', 'colleague', 'self'], budget: 'low', gift: 'Восемь сортов — найдётся на любой вкус' },
+    { id: 'tatar-mohito', category: 'tea', name: '«Татарский мохито»', short: 'Травяной чай с цитрусом',
+      description: 'Травяной сбор с цитрусом в крафтовом пакете. В окошке видно травы и сушёные дольки.',
+      weight: null, price: 400, images: p('tatar-mohito', 3),
+      for: ['friend', 'self'], budget: 'low', gift: 'Летний чай с цитрусом' },
     { id: 'kazanskiy-chay', category: 'tea', name: 'Казанский прессованный чай', short: 'Зелёный, чёрный или фруктовый — плиткой',
       description: 'Чай, спрессованный плиткой, в коробке с окошком и татарским узором. Три вкуса: зелёный, чёрный и фруктовый.',
       weight: '150 г', price: 650, images: p('kazanskiy-chay', 3),
@@ -49,36 +64,50 @@ window.CATEGORIES = [
       description: 'Синий чай без красителей в фиолетовой пачке. Две фасовки — 30 и 50 граммов.',
       weight: '30 г / 50 г', price: 450, variants: [{ label: '30 г', price: 450 }, { label: '50 г', price: 650 }], images: p('blue-tea', 2),
       for: ['friend', 'colleague', 'self'], budget: 'low', gift: 'Синий чай — разговор за столом обеспечен' },
-    { id: 'tatar-mohito', category: 'tea', name: '«Татар мохито»', short: 'Травяной чай с цитрусом',
-      description: 'Травяной сбор с цитрусом в крафтовом пакете. В окошке видно травы и сушёные дольки.',
-      weight: null, price: null, images: p('tatar-mohito', 3),
-      for: ['friend', 'self'], budget: 'low', gift: 'Летний чай с цитрусом' },
     { id: 'sbiten', category: 'tea', name: 'Сбитень', short: '«Тәмле», «Хаир», «Татарстан», «Байрам»',
       description: 'Четыре сбитня в высоких коробках с узором: «Тәмле», «Хаир», «Татарстан» и «Байрам». На каждой написано: мёд, травы, пряности.',
       weight: null, price: null, images: p('sbiten', 1),
       for: ['mom', 'colleague'], budget: 'low', gift: 'Мёд, травы и пряности в одной коробке' },
+    { id: 'tihie-travy', category: 'tea', name: 'Чай «Тихие травы»', short: 'Травяной сбор ручной работы',
+      description: 'Травяной сбор «Тихие травы», собранный вручную.',
+      weight: null, price: 500, images: none, for: ['mom', 'self'], budget: 'mid', gift: 'Сбор ручной работы — к вечернему чаю' },
+    { id: 'chay-travyanoy', category: 'tea', name: 'Чай травяной', short: 'Сбор из трав',
+      description: 'Травяной чай — сбор из трав для заваривания.',
+      weight: null, price: 400, images: none, for: ['mom', 'self'], budget: 'low', gift: 'Травяной чай к семейному столу' },
 
-    // ——— Чак-чак и сладости ———
+    // ——— Сладости ———
     { id: 'chak-chak', category: 'sweets', name: 'Чак-чак на натуральном мёду', short: 'Без красителей и консервантов',
-      description: 'Тот самый чак-чак, за которым к нам приезжают из других городов. На натуральном мёду, без красителей и консервантов. Три размера коробки.',
-      weight: '200 / 300 / 400 г', price: 200, variants: [{ label: '200 г', price: 200 }, { label: '300 г', price: 300 }, { label: '400 г', price: 400 }],
+      description: 'Тот самый чак-чак, за которым к нам приезжают из других городов. На натуральном мёду, без красителей и консервантов. Две коробки — 200 и 300 г.',
+      weight: '200 / 300 г', price: 250, variants: [{ label: '200 г', price: 250 }, { label: '300 г', price: 350 }],
       images: p('chak-chak', 6), featured: true, for: ['mom', 'colleague', 'friend', 'kid', 'self'], budget: 'low', gift: 'Главный казанский гостинец — свежий, на мёду' },
     { id: 'chak-chak-baton', category: 'sweets', name: 'Чак-чак батончик', short: 'Чак-чак на один перекус',
       description: 'Порция чак-чака в яркой обёртке — удобно взять в дорогу или раздать в офисе.',
       weight: '45 г', price: 50, images: p('chak-chak-baton', 1),
       for: ['kid', 'colleague', 'self'], budget: 'low', gift: 'Хватит на весь офис' },
-    { id: 'chak-chak-shokolad', category: 'sweets', name: 'Чак-чак в шоколаде', short: 'В белой и тёмной глазури',
-      description: 'Порционный чак-чак в шоколадной глазури — белой и тёмной — в прозрачной коробке.',
-      weight: null, price: null, images: p('chak-chak-shokolad', 1),
-      for: ['kid', 'friend'], budget: 'low', gift: 'Чак-чак для сладкоежек' },
+    { id: 'baursak', category: 'sweets', name: 'Баурсак', short: 'В круглой коробке с Кремлём',
+      description: 'Баурсак в круглой прозрачной коробке, на крышке — Казанский кремль и надпись «Сила традиций».',
+      weight: '250 / 150 г', price: 300, variants: [{ label: '250 г', price: 300 }, { label: '150 г', price: 800 }], images: p('baursak', 3),
+      for: ['kid', 'mom'], budget: 'low', gift: 'К чаю на всю семью' },
+    { id: 'shcherbet', category: 'sweets', name: 'Казанский щербет', short: 'Нарезается ломтиками к чаю',
+      description: 'Казанский щербет в круглой упаковке с татарским узором. Плотная сладость с орехами — режут ломтиками и подают к чаю.',
+      weight: '250 г', price: 350, images: p('shcherbet', 2),
+      for: ['mom', 'colleague', 'friend'], budget: 'low', gift: 'Гордость казанских кондитеров' },
+    { id: 'findi', category: 'sweets', name: 'Финики в шоколаде «Казанские»', short: 'В пакете с видами Казани',
+      description: 'Финики в шоколаде в пакетах с казанскими видами. Две серии: «Рәхим итегез» и «С любовью из Казани».',
+      weight: '150 г', price: 380, images: p('findi', 2),
+      for: ['colleague', 'mom'], budget: 'low', gift: 'Пакет с Казанью — уже открытка' },
+    { id: 'pryaniki', category: 'sweets', name: 'Расписные пряники', short: '«Из Татарстана с любовью»',
+      description: 'Пряники с рисунком глазурью: Кремль, мальчик и девочка в национальных костюмах. Каждый — в своём пакете с лентой. Два размера.',
+      weight: null, price: 250, variants: [{ label: 'Маленький', price: 250 }, { label: 'Большой', price: 350 }], images: p('pryaniki', 3),
+      for: ['kid', 'mom'], budget: 'low', gift: 'Жалко есть — красиво' },
     { id: 'smakers', category: 'sweets', name: '«Смакерс»', short: 'Чак-чак с карамелью и арахисом',
       description: 'Чак-чак, карамель и арахис в одной пачке.',
       weight: '250 г', price: 300, images: p('smakers', 1),
       for: ['kid', 'friend'], budget: 'low', gift: 'Чак-чак, который выбирают дети' },
-    { id: 'baursak', category: 'sweets', name: 'Баурсак', short: 'В круглой коробке',
-      description: 'Баурсак в круглой прозрачной коробке, на крышке — Казанский кремль и надпись «Сила традиций».',
-      weight: null, price: null, images: p('baursak', 3),
-      for: ['kid', 'mom'], budget: 'low', gift: 'К чаю на всю семью' },
+    { id: 'chak-chak-shokolad', category: 'sweets', name: 'Чак-чак в шоколаде', short: 'В белой и тёмной глазури',
+      description: 'Порционный чак-чак в шоколадной глазури — белой и тёмной — в прозрачной коробке.',
+      weight: null, price: null, images: p('chak-chak-shokolad', 1),
+      for: ['kid', 'friend'], budget: 'low', gift: 'Чак-чак для сладкоежек' },
     { id: 'shokolad-kuchtenech', category: 'sweets', name: 'Шоколад «Кучтәнәч» с клубникой', short: '«Кучтәнәч» — и есть гостинец',
       description: 'Шоколад с клубникой в белой обёртке с татарским узором. «Кучтәнәч» по-татарски — гостинец, так его и дарите.',
       weight: '100 г', price: 650, images: p('shokolad-kuchtenech', 1),
@@ -95,32 +124,51 @@ window.CATEGORIES = [
       description: 'Шоколадный десерт в форме эчпочмака, в коробке-треугольнике с лентой.',
       weight: null, price: null, images: p('echpochmak-desert', 1),
       for: ['kid', 'friend'], budget: 'low', gift: 'Эчпочмак, но шоколадный' },
-    { id: 'findi', category: 'sweets', name: 'Конфеты «Финди»', short: '«Рәхим итегез» и «С любовью из Казани»',
-      description: 'Конфеты в пакетах с казанскими видами. Две серии: «Рәхим итегез» и «С любовью из Казани».',
-      weight: '150 г', price: 350, images: p('findi', 2),
-      for: ['colleague', 'mom'], budget: 'low', gift: 'Пакет с Казанью — уже открытка' },
-    { id: 'pryaniki', category: 'sweets', name: 'Расписные пряники', short: '«Из Татарстана с любовью»',
-      description: 'Пряники с рисунком глазурью: Кремль, мальчик и девочка в национальных костюмах. Каждый — в своём пакете с лентой.',
-      weight: null, price: null, images: p('pryaniki', 3),
-      for: ['kid', 'mom'], budget: 'low', gift: 'Жалко есть — красиво' },
+    { id: 'chak-chak-kakao', category: 'sweets', name: 'Чак-чак с какао', short: 'Шоколадный вкус, коробка 300 г',
+      description: 'Чак-чак с какао — для тех, кто любит к чаю шоколадное. Коробка 300 г.',
+      weight: '300 г', price: 400, images: none, for: ['kid', 'friend', 'self'], budget: 'low', gift: 'Чак-чак для сладкоежек' },
+    { id: 'fruktovaya-kolbasa', category: 'sweets', name: 'Фруктовая колбаса', short: 'Сладость к чаю',
+      description: 'Фруктовая колбаса — сладость к чаю, нарезается кружочками.',
+      weight: '150 г', price: 350, images: none, for: ['kid', 'friend', 'self'], budget: 'low', gift: 'Необычная сладость к чаю' },
 
     // ——— Мёд и урбеч ———
     { id: 'myod', category: 'honey', name: 'Натуральный деревенский мёд', short: 'С собственной пасеки',
-      description: 'Мёд с собственной пасеки в стеклянной банке с синей лентой. Две банки: 180 и 250 мл.',
-      weight: '180 / 250 мл', price: 300, variants: [{ label: '180 мл', price: 300 }, { label: '250 мл', price: 400 }], images: p('myod', 3),
+      description: 'Мёд с собственной пасеки в стеклянной банке с синей лентой.',
+      weight: '250 мл', price: 300, images: p('myod', 3),
       featured: true, for: ['mom', 'colleague', 'self'], budget: 'low', gift: 'Мёд с пасеки — к чаю всей семьёй' },
-    { id: 'urbech', category: 'honey', name: 'Урбеч', short: 'Перетёрт на каменных жерновах',
-      description: 'Паста из орехов и семян, перетёртая на каменных жерновах. Ассорти, фундук, арахис и натуральный.',
-      weight: '250 мл', price: 390, priceFrom: true, images: p('urbech', 3),
-      for: ['mom', 'self'], budget: 'low', gift: 'Ореховая паста к утренней каше' },
+    { id: 'urbech', category: 'honey', name: 'Урбеч', short: 'Шесть вкусов, перетёрт на жерновах',
+      description: 'Паста из орехов и семян, перетёртая на каменных жерновах. Шесть вкусов: кешью, фундук, арахис, кунжут, абрикос и ассорти.',
+      weight: '265 г', price: 390,
+      variants: [{ label: 'Арахис', price: 390 }, { label: 'Кунжут', price: 390 }, { label: 'Абрикос', price: 390 }, { label: 'Фундук', price: 400 }, { label: 'Ассорти', price: 450 }, { label: 'Кешью', price: 550 }],
+      variantsWord: 'вкусов', images: p('urbech', 3), for: ['mom', 'self'], budget: 'low', gift: 'Ореховая паста к утренней каше' },
 
     // ——— Напитки ———
-    { id: 'kvas', category: 'drinks', name: 'Казанский домашний квас', short: 'Холодный — из холодильника в зале',
-      description: 'Домашний квас в бутылках — берите холодным из холодильника в зале.',
-      weight: null, price: 270, images: p('kvas', 1), featured: true,
+    { id: 'emiz', category: 'drinks', name: 'Эликсир «ЭмиЗ»', short: 'Безалкогольный, из винограда',
+      description: 'Безалкогольный концентрат из винограда в бутылке с бугельной пробкой — так написано на этикетке. В магазине им угощают гостей вместе с чаем. Три объёма.',
+      weight: null, price: 2100, variants: [{ label: '0,33 л', price: 2100 }, { label: '0,5 л', price: 2300 }, { label: '0,75 л', price: 2400 }],
+      images: p('emiz', 3), for: ['mom', 'colleague', 'friend'], budget: 'high', gift: 'Им угощают гостей в самом магазине' },
+    { id: 'kvas', category: 'drinks', name: 'Казанский квас', short: 'Холодный — из холодильника в зале',
+      description: 'Домашний квас в литровых бутылках — берите холодным из холодильника в зале.',
+      weight: '1 л', price: 270, images: p('kvas', 1),
       for: ['friend', 'self'], budget: 'low', gift: 'Казань на вкус — прямо в дороге' },
+    { id: 'limonad-bazr', category: 'drinks', name: 'Лимонад «BAZR»', short: 'В стеклянной бутылке 0,5 л',
+      description: 'Лимонад «BAZR» в стеклянной бутылке с бугельной пробкой.',
+      weight: '0,5 л', price: 190, images: p('limonad-bazr', 1),
+      for: ['friend', 'kid', 'self'], budget: 'low', gift: 'Красивая бутылка — и вкусно' },
+    { id: 'tatarskiy-limonad', category: 'drinks', name: 'Татарский лимонад', short: 'Литровая бутылка',
+      description: 'Татарский лимонад в литровой бутылке.',
+      weight: '1 л', price: 300, images: none, for: ['friend', 'kid', 'self'], budget: 'low', gift: 'Холодный лимонад в дорогу' },
 
-    // ——— Сундуки и наборы ——— (прайс и фото владельца, Max, 01.11.2026; цены — пустой сундук без наполнения)
+    // ——— Казылык и суджук ———
+    { id: 'kazylyk', category: 'meat', name: 'Казылык', short: 'Татарская вяленая колбаса',
+      description: 'Казылык — татарская вяленая колбаса, традиционное угощение праздничного стола. Три веса: 140, 220 и 300 г.',
+      weight: null, price: 750, variants: [{ label: '140 г', price: 750 }, { label: '220 г', price: 750 }, { label: '300 г', price: 850 }],
+      images: none, for: ['mom', 'colleague', 'friend'], budget: 'mid', gift: 'Традиционный татарский деликатес' },
+    { id: 'sudzhuk', category: 'meat', name: 'Суджук', short: 'Вяленая колбаса',
+      description: 'Суджук — вяленая колбаса, 160 г.',
+      weight: '160 г', price: 520, images: none, for: ['friend', 'colleague', 'self'], budget: 'mid', gift: 'К столу и в дорогу' },
+
+    // ——— Сундуки ——— (прайс и фото владельца, Max, 01.11.2026; цены — пустой сундук без наполнения)
     { id: 'sunduk-super-vip', category: 'chests', name: 'Сундук SUPER VIP', short: 'Метровый сундук приданого, под заказ',
       description: 'Большой метровый татарский сундук ручной работы — сундук приданого. Длина 100 см, ширина 50 см, высота 40 см. Только под заказ: без обшивки — от 7 до 14 дней, с внутренней обшивкой (бархат или ткань) — от 14 дней.',
       weight: '100 × 50 × 40 см', price: 19000, priceNote: 'с внутренней обшивкой — 56 000 ₽', images: p('sunduk-super-vip', 4), featured: true,
@@ -145,39 +193,65 @@ window.CATEGORIES = [
       description: 'Маленький татарский сундук ручной работы 20 × 10 × 8 см. Это подарок сам по себе — гостинцы в него уже не помещаются.',
       weight: '20 × 10 × 8 см', price: 3000, priceNote: 'с внутренней обшивкой — 9 500 ₽', images: p('sunduk-suvenirny', 3),
       for: ['colleague', 'friend', 'kid'], budget: 'high', gift: 'Маленький сундук на память о Казани' },
-    { id: 'sunduk-napolnenie', category: 'chests', name: 'Татарский сундук с наполнением', short: 'Сундук, а внутри — гостинцы',
-      description: 'Белый сундук с золотой чеканкой, а внутри — чай, мёд, сладости и сувенир.',
-      weight: '6 кг', price: 6500, images: p('sunduk-napolnenie', 1),
-      for: ['colleague', 'friend', 'kid', 'self'], budget: 'high', gift: 'Сразу и сундук, и всё к чаю' },
-    { id: 'nabor-milli', category: 'chests', name: 'Подарочный набор «Милли»', short: 'В цветах флага Татарстана — наполнение на выбор',
+
+    // ——— Подарочные наборы ———
+    { id: 'novogodniy-boks', category: 'gifts', name: 'Новогодний бокс с наполнением', short: 'Чай, мёд и пряники в деревянной коробке',
+      description: 'Новогодний подарок в деревянной коробке: душистый травяной чай, натуральный деревенский мёд и имбирные пряники. Наполнение уточняйте при заказе.',
+      weight: null, price: 1290, images: p('novogodniy-boks', 2), featured: true,
+      for: ['colleague', 'mom', 'friend', 'kid'], budget: 'high', gift: 'Готовый новогодний подарок' },
+    { id: 'keramika', category: 'gifts', name: 'Подарочный набор «Керамика»', short: 'Сервиз в татарском стиле ручной работы',
+      description: 'Сервиз в татарском стиле: чайник и чашки с расписными тюльпанами. Каждую деталь мастер расписывает вручную.',
+      weight: null, price: 7500, images: p('keramika', 2),
+      for: ['mom', 'friend'], budget: 'high', gift: 'Сервиз, который останется в семье' },
+    { id: 'nabor-milli', category: 'gifts', name: 'Подарочный набор «Милли»', short: 'В цветах флага Татарстана — наполнение на выбор',
       description: 'Подарочный набор «Милли» — воплощение любви к Республике Татарстан. Дизайн выполнен в цветах триколора флага республики. В бокс можно положить чай, травяные сборы, мёд, сбитень, пасты и национальные сладости — получится подарок, отражающий богатство татарской гастрономической культуры. Отлично подойдёт и как корпоративный подарок.',
       weight: null, price: 2100, priceFrom: true, priceNote: 'до 3 500 ₽ — зависит от наполнения', images: p('nabor-milli', 5),
       for: ['colleague', 'kid', 'self', 'mom'], budget: 'high', gift: 'Набор в цветах флага Татарстана' },
+    { id: 'sunduk-napolnenie', category: 'gifts', name: 'Татарский сундук с наполнением', short: 'Сундук, а внутри — гостинцы',
+      description: 'Белый сундук с золотой чеканкой, а внутри — чай, мёд, сладости и сувенир.',
+      weight: '6 кг', price: 6500, images: p('sunduk-napolnenie', 1),
+      for: ['colleague', 'friend', 'kid', 'self'], budget: 'high', gift: 'Сразу и сундук, и всё к чаю' },
 
     // ——— Сувениры ———
-    { id: 'kotik', category: 'souvenirs', name: 'Котик из Казани', short: 'Мягкая игрушка с нашивкой',
+    { id: 'tatarskiy-domik', category: 'souvenirs', name: 'Татарский домик', short: 'Ночник или копилка — ручная работа',
+      description: 'Татарские домики ручной работы с резными наличниками. Домик-ночник даёт мягкий свет, домик-копилка — для монет и мечт. Есть маленькие домики и мини-копилки.',
+      weight: null, price: 400, variants: [{ label: 'Мини', price: 400 }, { label: 'Мини-копилка', price: 700 }, { label: 'Копилка', price: 2500 }, { label: 'Ночник', price: 3000 }],
+      images: p('tatarskiy-domik', 3), featured: true, for: ['mom', 'kid', 'friend'], budget: 'mid', gift: 'Домик-ночник — уют на всю зиму' },
+    { id: 'kotik', category: 'souvenirs', name: 'Мягкая игрушка «Мяу»', short: 'Котик с нашивкой «Котик из Казани»',
       description: 'Серый плюшевый кот с круглой нашивкой «Котик из Казани».',
-      weight: null, price: 800, images: p('kotik', 2), featured: true,
+      weight: null, price: 600, images: p('kotik', 2),
       for: ['kid'], budget: 'mid', gift: 'Мягкий друг «из Казани»' },
-    { id: 'kotik-brelok', category: 'souvenirs', name: 'Котик-брелок с эчпочмаком', short: 'Держит треугольник — как положено',
+    { id: 'kotik-brelok', category: 'souvenirs', name: 'Брелок «Котик»', short: 'Держит эчпочмак — как положено',
       description: 'Брелок-котик, который обнимает эчпочмак. Есть чёрный, бежевый и рыжий.',
       weight: null, price: 500, images: p('kotik-brelok', 3),
       for: ['kid', 'friend', 'colleague'], budget: 'low', gift: 'На ключи или рюкзак' },
-    { id: 'magnit', category: 'souvenirs', name: 'Вышитый магнит', short: 'Ручная работа',
-      description: 'Магнит с вышивкой — тюльпаном или татарским узором. Вышит вручную.',
-      weight: null, price: 100, images: p('magnit', 3),
-      for: ['colleague', 'friend', 'mom'], budget: 'low', gift: 'Маленький, но вышит вручную' },
-    { id: 'tarelka', category: 'souvenirs', name: 'Историческая тарелка Казани', short: 'Кремль, Кул Шариф, старые улицы',
-      description: 'Сувенирная тарелка с видами Казани — цветная или в сепии.',
-      weight: null, price: 800, images: p('tarelka', 3),
+    { id: 'tarelka', category: 'souvenirs', name: 'Сувенирная тарелка', short: 'Кремль, Кул Шариф, старые улицы',
+      description: 'Сувенирная тарелка с видами Казани — цветная или в сепии. Большая и маленькая.',
+      weight: null, price: 500, variants: [{ label: 'Маленькая', price: 500 }, { label: 'Большая', price: 800 }], images: p('tarelka', 3),
       for: ['mom', 'colleague'], budget: 'mid', gift: 'Казань на стене кухни' },
-    { id: 'shoper', category: 'souvenirs', name: 'Шопер с афоризмами', short: '«Татары на 80% состоят из чая»',
+    { id: 'magnit', category: 'souvenirs', name: 'Магнит из Казани', short: 'Большой и маленький',
+      description: 'Магнит на память о Казани — большой и маленький. На полке есть вышитые вручную — с тюльпаном и татарским узором.',
+      weight: null, price: 250, variants: [{ label: 'Маленький', price: 250 }, { label: 'Большой', price: 300 }], images: p('magnit', 3),
+      for: ['colleague', 'friend', 'mom'], budget: 'low', gift: 'Маленький, но на память' },
+    { id: 'shoper', category: 'souvenirs', name: 'Сумка-шопер с афоризмами', short: '«Татары на 80% состоят из чая»',
       description: 'Холщовая сумка с надписями: «Татары на 80% состоят из чая», «Татары могут не поесть, а чай попьют обязательно!» и другими.',
       weight: null, price: 700, images: p('shoper', 4),
       for: ['friend', 'self'], budget: 'mid', gift: 'Смешно — и каждый день с собой' },
     { id: 'bannaya-shapka', category: 'souvenirs', name: 'Банная шапка «Җиңел пар белән!»', short: '«С лёгким паром!» по-татарски',
       description: 'Войлочная шапка для бани с вышитым тюльпаном и надписью «Җиңел пар белән!» — «С лёгким паром!».',
-      weight: null, price: null, images: p('bannaya-shapka', 1),
+      weight: null, price: 500, images: p('bannaya-shapka', 1),
       for: ['friend', 'self'], budget: 'low', gift: 'Для тех, кто любит баню' },
+    { id: 'tatarskoe-zerkalo', category: 'souvenirs', name: 'Татарское зеркало', short: 'Зеркало в татарском стиле',
+      description: 'Зеркало в татарском стиле.',
+      weight: null, price: 2200, images: none, for: ['mom', 'friend'], budget: 'high', gift: 'Красивая вещь для дома' },
+    { id: 'igrushka-treugolnik', category: 'souvenirs', name: 'Мягкая игрушка «Треугольник»', short: 'Мягкий татарский треугольник',
+      description: 'Мягкая игрушка-треугольник.',
+      weight: null, price: 1200, images: none, for: ['kid', 'friend'], budget: 'mid', gift: 'Треугольник, который можно обнять' },
+    { id: 'brelok-treugolnik', category: 'souvenirs', name: 'Брелок «Треугольник»', short: 'На ключи или рюкзак',
+      description: 'Брелок-треугольник на ключи или рюкзак.',
+      weight: null, price: 250, images: none, for: ['kid', 'colleague', 'friend'], budget: 'low', gift: 'Маленький сувенир для всех' },
+    { id: 'dzhutovoe-mylo', category: 'souvenirs', name: 'Джутовое мыло', short: 'Мыло в джутовом мешочке',
+      description: 'Мыло в джутовом мешочке.',
+      weight: null, price: 400, images: none, for: ['mom', 'colleague', 'friend'], budget: 'low', gift: 'Приятная мелочь в подарок' },
   ];
 })();
