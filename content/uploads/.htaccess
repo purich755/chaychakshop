@@ -1,0 +1,11 @@
+# Загруженные файлы: только картинки и видео, никакие скрипты здесь не выполняются
+Options -Indexes
+<FilesMatch "\.(php|phtml|phar|php\d|cgi|pl|py|html?|svg)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>

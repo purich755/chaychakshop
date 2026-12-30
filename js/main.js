@@ -3,19 +3,22 @@
 (function () {
   'use strict';
   var DD = (window.DD = window.DD || {});
+  var SITE = (DD.site = window.SITE || {}); // телефоны, часы, тексты — из админки (js/data/products.js)
   var mods = [];
   DD.on = function (order, name, fn) { mods.push({ order: order, name: name, fn: fn }); };
   DD.$ = function (s, r) { return (r || document).querySelector(s); };
   DD.$$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   DD.reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   DD.fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  DD.wa = function (text) { return 'https://wa.me/79625527198' + (text ? '?text=' + encodeURIComponent(text) : ''); };
+  DD.wa = function (text) { return 'https://wa.me/' + SITE.wa + (text ? '?text=' + encodeURIComponent(text) : ''); };
   DD.rub = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽'; };
   DD.gsap = !!(window.gsap && window.ScrollTrigger);
   DD.vel = 0; // скорость прокрутки (для покачивания полотен)
 
   /* ---------- статус «открыто / закрыто» по Москве ---------- */
-  var HOURS = { 0: [10, 18], 1: [9, 19], 2: [9, 19], 3: [9, 19], 4: [9, 19], 5: [9, 19], 6: [9, 19] };
+  var HOURS = SITE.hours || {}; // день недели (0 — воскресенье) → [открытие, закрытие] в минутах или null — выходной
+  function clock(m) { return Math.floor(m / 60) + ':' + ('0' + (m % 60)).slice(-2); }
+  var IN_DAY = ['в воскресенье', 'в понедельник', 'во вторник', 'в среду', 'в четверг', 'в пятницу', 'в субботу'];
   var WD = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
   function moscowNow() {
     var parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Moscow', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
@@ -25,11 +28,17 @@
   }
   DD.status = function () {
     var n = moscowNow(), h = HOURS[n.day];
-    var open = n.min >= h[0] * 60 && n.min < h[1] * 60;
+    var open = !!h && n.min >= h[0] && n.min < h[1];
     var full, mini;
-    if (open) { full = mini = 'Открыто до ' + h[1] + ':00'; }
-    else if (n.min < h[0] * 60) { full = 'Сейчас закрыто — ждём сегодня с ' + h[0] + ':00'; mini = 'Закрыто · откроемся в ' + h[0] + ':00'; }
-    else { var t = HOURS[(n.day + 1) % 7]; full = 'Сейчас закрыто — ждём завтра с ' + t[0] + ':00'; mini = 'Закрыто · завтра с ' + t[0] + ':00'; }
+    if (open) { full = mini = 'Открыто до ' + clock(h[1]); }
+    else if (h && n.min < h[0]) { full = 'Сейчас закрыто — ждём сегодня с ' + clock(h[0]); mini = 'Закрыто · откроемся в ' + clock(h[0]); }
+    else {
+      // ближайший рабочий день: завтра может быть выходной
+      var i = 1;
+      while (i < 7 && !HOURS[(n.day + i) % 7]) i++;
+      var t = HOURS[(n.day + i) % 7], when = i === 1 ? 'завтра' : IN_DAY[(n.day + i) % 7];
+      full = 'Сейчас закрыто' + (t ? ' — ждём ' + when + ' с ' + clock(t[0]) : ''); mini = 'Закрыто' + (t ? ' · ' + when + ' с ' + clock(t[0]) : '');
+    }
     DD.$$('[data-status]').forEach(function (el) {
       var txt = el.querySelector('.status__text');
       if (txt) txt.textContent = el.classList.contains('status--mini') ? mini : full;
@@ -266,8 +275,8 @@
     btn.addEventListener('click', function () {
       var map = DD.$('[data-map]');
       var f = document.createElement('iframe');
-      f.src = 'https://yandex.ru/map-widget/v1/?oid=136296826032&z=17';
-      f.title = 'Яндекс Карта: Дом татарской продукции на Мартына Межлаука, 6';
+      f.src = 'https://yandex.ru/map-widget/v1/?oid=' + SITE.mapOid + '&z=17';
+      f.title = 'Яндекс Карта: ' + SITE.mapTitle;
       f.loading = 'lazy';
       f.allowFullscreen = true;
       map.appendChild(f);
@@ -278,11 +287,10 @@
   /* ---------- Max ----------
      У Max нет ссылки «написать на номер» и нет ссылки с готовым текстом (как wa.me у WhatsApp):
      max.ru/:share открывается не везде — у владельца не открылся. Рабочая ссылка — только на профиль или канал
-     магазина: в приложении Max → профиль → «Поделиться» → max.ru/u/…  Вставьте её сюда — и кнопки поведут прямо в чат.
-     Пока ссылки нет, кнопка открывает окошко: текст скопирован, номер магазина, кнопка «Открыть Max». */
-  DD.MAX_LINK = 'https://max.ru/u/f9LHodD0cOIKUvjd7cvY-jWt1MK2R9RXixmPrLS16L-vmaucLIfczNHrqEA'; // личка магазина в Max (прислал владелец 31.10.2026)
-  DD.MAX_CHANNEL = 'https://max.ru/join/RmRO-5HBu2cf5paXd9XXNIRobAyyEQtSMSEj5DRW0_M'; // канал ЧайЧак stories в Max
-  DD.MAX_PHONE = '+7 (962) 552-71-98';
+     магазина: в приложении Max → профиль → «Поделиться» → max.ru/u/…  Она меняется в админке: «Контакты и часы».
+     Если ссылки нет, кнопка открывает окошко: текст скопирован, номер магазина, кнопка «Открыть Max». */
+  DD.MAX_LINK = SITE.maxLink || '';
+  DD.MAX_PHONE = SITE.phone || '';
   var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   DD.maxOpenUrl = function () { return DD.MAX_LINK || (isMobile ? 'https://max.ru/' : 'https://web.max.ru/'); };
   DD.maxLink = function (el, text) { if (el) { el.href = DD.maxOpenUrl(); el.setAttribute('data-max-msg', text || 'Здравствуйте!'); } };

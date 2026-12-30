@@ -1,0 +1,10 @@
+# site.json читает только админка: на сайт идут уже собранные index.html и js/data/products.js
+<Files "site.json">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</Files>

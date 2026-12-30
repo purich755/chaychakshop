@@ -8,8 +8,8 @@
   var CNAME = {}; CATS.forEach(function (c) { CNAME[c.id] = c.name; });
   var chosen = {}; // id → индекс выбранной фасовки
 
-  var large = function (src) { return src.replace('img/products/', 'img/products/large/'); };
-  var thumb = function (src) { return src.replace('img/products/', 'img/products/thumb/'); };
+  var large = function (src) { return src.replace(/^(img\/products|content\/uploads)\//, '$1/large/'); };
+  var thumb = function (src) { return src.replace(/^(img\/products|content\/uploads)\//, '$1/thumb/'); };
   DD.thumb = thumb;
   DD.product = function (id) { for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].id === id) return ITEMS[i]; return null; };
   DD.price = function (p, vi) {
@@ -31,7 +31,7 @@
       '<span class="ptag__cat">' + esc(CNAME[p.category] || '') + '</span>' +
       '<span class="ptag__name' + (p.name.length > 18 ? ' ptag__name--long' : '') + '">' + esc(p.name) + '</span>' +
       (sub ? '<span class="ptag__w">' + sub + '</span>' : '') +
-      '<span class="ptag__foot">Дом татарской продукции · Казань</span></div>';
+      '<span class="ptag__foot">' + esc(DD.site.tag) + '</span></div>';
   }
   DD.tagHTML = tagHTML;
 
@@ -135,7 +135,7 @@
   }
   function mediaList(p) {
     var l = p.images.map(function (s) { return { src: s }; });
-    if (p.video) l.splice(1, 0, { video: p.video, poster: p.video.replace('.mp4', '.jpg') });
+    if (p.video) l.splice(1, 0, { video: p.video, poster: p.video.replace(/\.(mp4|webm|mov)$/, '.jpg') });
     return l;
   }
   function fillPrice(p) {

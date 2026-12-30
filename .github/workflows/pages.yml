@@ -23,6 +23,8 @@ jobs:
       - run: |
           mkdir _site
           cp -r index.html favicon.svg css js img video _site/
+          # фото и видео, загруженные через админку (сама админка требует PHP и сюда не входит)
+          mkdir -p _site/content && cp -r content/uploads _site/content/ && rm -f _site/content/uploads/.htaccess
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
         with:

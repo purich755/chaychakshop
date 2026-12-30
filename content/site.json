@@ -1,0 +1,2090 @@
+{
+    "updated": "2026-12-30T12:00:00+03:00",
+    "products": [
+        {
+            "id": "chay-bogatyh-tatar",
+            "hidden": false,
+            "name": "Чай Богатых Татар",
+            "category": "tea",
+            "short": "Чёрный чай с травами в пачке с золотом",
+            "description": "Крупнолистовой чёрный чай с листьями смородины и брусники, мятой, чабрецом, душицей, липой и ромашкой. Подарочная чёрная пачка с золотыми буквами — упаковывать не нужно.",
+            "price": 400,
+            "priceFrom": false,
+            "weight": "75 г",
+            "lined": null,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [
+                "img/products/chay-bogatyh-tatar-1.webp",
+                "img/products/chay-bogatyh-tatar-2.webp"
+            ],
+            "video": "video/chay-bogatyh-tatar.mp4",
+            "featured": true,
+            "for": [
+                "mom",
+                "colleague",
+                "self"
+            ],
+            "wow": false,
+            "gift": "Нарядная пачка — подарок без обёртки"
+        },
+        {
+            "id": "chay-milli",
+            "hidden": false,
+            "name": "Чай «Милли»",
+            "category": "tea",
+            "short": "Восемь сортов — от зелёного до улуна",
+            "description": "Чай «Милли» в чёрных пакетах с татарским орнаментом. Восемь сортов: зелёный, чёрный, чёрный «Кения», «Китай Премиум», улун, с чабрецом, татарский и чёрный с типсами «Кения».",
+            "price": 300,
+            "priceFrom": false,
+            "weight": "",
+            "lined": null,
+            "priceNote": "",
+            "variants": [
+                {
+                    "label": "Зелёный",
+                    "price": 300
+                },
+                {
+                    "label": "Чёрный",
+                    "price": 300
+                },
+                {
+                    "label": "Чёрный «Кения»",
+                    "price": 300
+                },
+                {
+                    "label": "«Китай Премиум»",
+                    "price": 300
+                },
+                {
+                    "label": "Улун",
+                    "price": 350
+                },
+                {
+                    "label": "С чабрецом",
+                    "price": 350
+                },
+                {
+                    "label": "Татарский",
+                    "price": 350
+                },
+                {
+                    "label": "Чёрный с типсами «Кения»",
+                    "price": 350
+                }
+            ],
+            "variantsWord": "сортов",
+            "images": [
+                "img/products/chay-milli-1.webp"
+            ],
+            "video": null,
+            "featured": false,
+            "for": [
+                "mom",
+                "colleague",
+                "self"
+            ],
+            "wow": false,
+            "gift": "Восемь сортов — найдётся на любой вкус"
+        },
+        {
+            "id": "tatar-mohito",
+            "hidden": false,
+            "name": "«Татарский мохито»",
+            "category": "tea",
+            "short": "Травяной чай с цитрусом",
+            "description": "Травяной сбор с цитрусом в крафтовом пакете. В окошке видно травы и сушёные дольки.",
+            "price": 400,
+            "priceFrom": false,
+            "weight": "",
+            "lined": null,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [
+                "img/products/tatar-mohito-1.webp",
+                "img/products/tatar-mohito-2.webp",
+                "img/products/tatar-mohito-3.webp"
+            ],
+            "video": null,
+            "featured": false,
+            "for": [
+                "friend",
+                "self"
+            ],
+            "wow": false,
+            "gift": "Летний чай с цитрусом"
+        },
+        {
+            "id": "kazanskiy-chay",
+            "hidden": false,
+            "name": "Казанский прессованный чай",
+            "category": "tea",
+            "short": "Зелёный, чёрный или фруктовый — плиткой",
+            "description": "Чай, спрессованный плиткой, в коробке с окошком и татарским узором. Три вкуса: зелёный, чёрный и фруктовый.",
+            "price": 650,
+            "priceFrom": false,
+            "weight": "150 г",
+            "lined": null,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [
+                "img/products/kazanskiy-chay-1.webp",
+                "img/products/kazanskiy-chay-2.webp",
+                "img/products/kazanskiy-chay-3.webp"
+            ],
+            "video": null,
+            "featured": false,
+            "for": [
+                "mom",
+                "colleague"
+            ],
+            "wow": false,
+            "gift": "Чай плиткой — такого дома ещё нет"
+        },
+        {
+            "id": "blue-tea",
+            "hidden": false,
+            "name": "Blue tea — синий чай",
+            "category": "tea",
+            "short": "Без красителей, две фасовки",
+            "description": "Синий чай без красителей в фиолетовой пачке. Две фасовки — 30 и 50 граммов.",
+            "price": 450,
+            "priceFrom": false,
+            "weight": "30 г / 50 г",
+            "lined": null,
+            "priceNote": "",
+            "variants": [
+                {
+                    "label": "30 г",
+                    "price": 450
+                },
+                {
+                    "label": "50 г",
+                    "price": 650
+                }
+            ],
+            "variantsWord": "",
+            "images": [
+                "img/products/blue-tea-1.webp",
+                "img/products/blue-tea-2.webp"
+            ],
+            "video": null,
+            "featured": false,
+            "for": [
+                "colleague",
+                "friend",
+                "self"
+            ],
+            "wow": false,
+            "gift": "Синий чай — разговор за столом обеспечен"
+        },
+        {
+            "id": "sbiten",
+            "hidden": false,
+            "name": "Сбитень",
+            "category": "tea",
+            "short": "«Тәмле», «Хаир», «Татарстан», «Байрам»",
+            "description": "Четыре сбитня в высоких коробках с узором: «Тәмле», «Хаир», «Татарстан» и «Байрам». На каждой написано: мёд, травы, пряности.",
+            "price": null,
+            "priceFrom": false,
+            "weight": "",
+            "lined": null,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [
+                "img/products/sbiten-1.webp"
+            ],
+            "video": null,
+            "featured": false,
+            "for": [
+                "mom",
+                "colleague"
+            ],
+            "wow": false,
+            "gift": "Мёд, травы и пряности в одной коробке"
+        },
+        {
+            "id": "tihie-travy",
+            "hidden": false,
+            "name": "Чай «Тихие травы»",
+            "category": "tea",
+            "short": "Травяной сбор ручной работы",
+            "description": "Травяной сбор «Тихие травы», собранный вручную.",
+            "price": 500,
+            "priceFrom": false,
+            "weight": "",
+            "lined": null,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [],
+            "video": null,
+            "featured": false,
+            "for": [
+                "mom",
+                "self"
+            ],
+            "wow": false,
+            "gift": "Сбор ручной работы — к вечернему чаю"
+        },
+        {
+            "id": "chay-travyanoy",
+            "hidden": false,
+            "name": "Чай травяной",
+            "category": "tea",
+            "short": "Сбор из трав",
+            "description": "Травяной чай — сбор из трав для заваривания.",
+            "price": 400,
+            "priceFrom": false,
+            "weight": "",
+            "lined": null,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [],
+            "video": null,
+            "featured": false,
+            "for": [
+                "mom",
+                "self"
+            ],
+            "wow": false,
+            "gift": "Травяной чай к семейному столу"
+        },
+        {
+            "id": "chak-chak",
+            "hidden": false,
+            "name": "Чак-чак на натуральном мёду",
+            "category": "sweets",
+            "short": "Без красителей и консервантов",
+            "description": "Тот самый чак-чак, за которым к нам приезжают из других городов. На натуральном мёду, без красителей и консервантов. Две коробки — 200 и 300 г.",
+            "price": 250,
+            "priceFrom": false,
+            "weight": "200 / 300 г",
+            "lined": null,
+            "priceNote": "",
+            "variants": [
+                {
+                    "label": "200 г",
+                    "price": 250
+                },
+                {
+                    "label": "300 г",
+                    "price": 350
+                }
+            ],
+            "variantsWord": "",
+            "images": [
+                "img/products/chak-chak-1.webp",
+                "img/products/chak-chak-2.webp",
+                "img/products/chak-chak-3.webp",
+                "img/products/chak-chak-4.webp",
+                "img/products/chak-chak-5.webp",
+                "img/products/chak-chak-6.webp"
+            ],
+            "video": null,
+            "featured": true,
+            "for": [
+                "mom",
+                "colleague",
+                "friend",
+                "kid",
+                "self"
+            ],
+            "wow": false,
+            "gift": "Главный казанский гостинец — свежий, на мёду"
+        },
+        {
+            "id": "chak-chak-baton",
+            "hidden": false,
+            "name": "Чак-чак батончик",
+            "category": "sweets",
+            "short": "Чак-чак на один перекус",
+            "description": "Порция чак-чака в яркой обёртке — удобно взять в дорогу или раздать в офисе.",
+            "price": 50,
+            "priceFrom": false,
+            "weight": "45 г",
+            "lined": null,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [
+                "img/products/chak-chak-baton-1.webp"
+            ],
+            "video": null,
+            "featured": false,
+            "for": [
+                "colleague",
+                "kid",
+                "self"
+            ],
+            "wow": false,
+            "gift": "Хватит на весь офис"
+        },
+        {
+            "id": "baursak",
+            "hidden": false,
+            "name": "Баурсак",
+            "category": "sweets",
+            "short": "В круглой коробке с Кремлём",
+            "description": "Баурсак в круглой прозрачной коробке, на крышке — Казанский кремль и надпись «Сила традиций».",
+            "price": 300,
+            "priceFrom": false,
+            "weight": "250 / 150 г",
+            "lined": null,
+            "priceNote": "",
+            "variants": [
+                {
+                    "label": "250 г",
+                    "price": 300
+                },
+                {
+                    "label": "150 г",
+                    "price": 800
+                }
+            ],
+            "variantsWord": "",
+            "images": [
+                "img/products/baursak-1.webp",
+                "img/products/baursak-2.webp",
+                "img/products/baursak-3.webp"
+            ],
+            "video": null,
+            "featured": false,
+            "for": [
+                "mom",
+                "kid"
+            ],
+            "wow": false,
+            "gift": "К чаю на всю семью"
+        },
+        {
+            "id": "shcherbet",
+            "hidden": false,
+            "name": "Казанский щербет",
+            "category": "sweets",
+            "short": "Нарезается ломтиками к чаю",
+            "description": "Казанский щербет в круглой упаковке с татарским узором. Плотная сладость с орехами — режут ломтиками и подают к чаю.",
+            "price": 350,
+            "priceFrom": false,
+            "weight": "250 г",
+            "lined": null,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [
+                "img/products/shcherbet-1.webp",
+                "img/products/shcherbet-2.webp"
+            ],
+            "video": null,
+            "featured": false,
+            "for": [
+                "mom",
+                "colleague",
+                "friend"
+            ],
+            "wow": false,
+            "gift": "Гордость казанских кондитеров"
+        },
+        {
+            "id": "findi",
+            "hidden": false,
+            "name": "Финики в шоколаде «Казанские»",
+            "category": "sweets",
+            "short": "В пакете с видами Казани",
+            "description": "Финики в шоколаде в пакетах с казанскими видами. Две серии: «Рәхим итегез» и «С любовью из Казани».",
+            "price": 380,
+            "priceFrom": false,
+            "weight": "150 г",
+            "lined": null,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [
+                "img/products/findi-1.webp",
+                "img/products/findi-2.webp"
+            ],
+            "video": null,
+            "featured": false,
+            "for": [
+                "mom",
+                "colleague"
+            ],
+            "wow": false,
+            "gift": "Пакет с Казанью — уже открытка"
+        },
+        {
+            "id": "pryaniki",
+            "hidden": false,
+            "name": "Расписные пряники",
+            "category": "sweets",
+            "short": "«Из Татарстана с любовью»",
+            "description": "Пряники с рисунком глазурью: Кремль, мальчик и девочка в национальных костюмах. Каждый — в своём пакете с лентой. Два размера.",
+            "price": 250,
+            "priceFrom": false,
+            "weight": "",
+            "lined": null,
+            "priceNote": "",
+            "variants": [
+                {
+                    "label": "Маленький",
+                    "price": 250
+                },
+                {
+                    "label": "Большой",
+                    "price": 350
+                }
+            ],
+            "variantsWord": "",
+            "images": [
+                "img/products/pryaniki-1.webp",
+                "img/products/pryaniki-2.webp",
+                "img/products/pryaniki-3.webp"
+            ],
+            "video": null,
+            "featured": false,
+            "for": [
+                "mom",
+                "kid"
+            ],
+            "wow": false,
+            "gift": "Жалко есть — красиво"
+        },
+        {
+            "id": "smakers",
+            "hidden": false,
+            "name": "«Смакерс»",
+            "category": "sweets",
+            "short": "Чак-чак с карамелью и арахисом",
+            "description": "Чак-чак, карамель и арахис в одной пачке.",
+            "price": 300,
+            "priceFrom": false,
+            "weight": "250 г",
+            "lined": null,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [
+                "img/products/smakers-1.webp"
+            ],
+            "video": null,
+            "featured": false,
+            "for": [
+                "friend",
+                "kid"
+            ],
+            "wow": false,
+            "gift": "Чак-чак, который выбирают дети"
+        },
+        {
+            "id": "chak-chak-shokolad",
+            "hidden": false,
+            "name": "Чак-чак в шоколаде",
+            "category": "sweets",
+            "short": "В белой и тёмной глазури",
+            "description": "Порционный чак-чак в шоколадной глазури — белой и тёмной — в прозрачной коробке.",
+            "price": null,
+            "priceFrom": false,
+            "weight": "",
+            "lined": null,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [
+                "img/products/chak-chak-shokolad-1.webp"
+            ],
+            "video": null,
+            "featured": false,
+            "for": [
+                "friend",
+                "kid"
+            ],
+            "wow": false,
+            "gift": "Чак-чак для сладкоежек"
+        },
+        {
+            "id": "shokolad-kuchtenech",
+            "hidden": false,
+            "name": "Шоколад «Кучтәнәч» с клубникой",
+            "category": "sweets",
+            "short": "«Кучтәнәч» — и есть гостинец",
+            "description": "Шоколад с клубникой в белой обёртке с татарским узором. «Кучтәнәч» по-татарски — гостинец, так его и дарите.",
+            "price": 650,
+            "priceFrom": false,
+            "weight": "100 г",
+            "lined": null,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [
+                "img/products/shokolad-kuchtenech-1.webp"
+            ],
+            "video": null,
+            "featured": false,
+            "for": [
+                "mom",
+                "colleague",
+                "friend"
+            ],
+            "wow": false,
+            "gift": "Название уже всё сказало: гостинец"
+        },
+        {
+            "id": "shokolad-yaratam",
+            "hidden": false,
+            "name": "Шоколад «Яратам»",
+            "category": "sweets",
+            "short": "«Яратам» — по-татарски «люблю»",
+            "description": "Казанский шоколад в обёртке с девушкой в калфаке. Открытка, которую можно съесть.",
+            "price": null,
+            "priceFrom": false,
+            "weight": "",
+            "lined": null,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [
+                "img/products/shokolad-yaratam-1.webp"
+            ],
+            "video": null,
+            "featured": false,
+            "for": [
+                "mom",
+                "friend"
+            ],
+            "wow": false,
+            "gift": "«Люблю» по-татарски"
+        },
+        {
+            "id": "dubai-shokolad",
+            "hidden": false,
+            "name": "Дубайский шоколад",
+            "category": "sweets",
+            "short": "Тот самый — только сделан в Казани",
+            "description": "Плитка с зелёной начинкой, как у дубайского, только сделана в Казани — на коробке так и написано: Made in Kazan.",
+            "price": null,
+            "priceFrom": false,
+            "weight": "",
+            "lined": null,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [
+                "img/products/dubai-shokolad-1.webp",
+                "img/products/dubai-shokolad-2.webp",
+                "img/products/dubai-shokolad-3.webp"
+            ],
+            "video": null,
+            "featured": false,
+            "for": [
+                "friend",
+                "self"
+            ],
+            "wow": false,
+            "gift": "Модный шоколад казанского производства"
+        },
+        {
+            "id": "echpochmak-desert",
+            "hidden": false,
+            "name": "Шоколадный десерт «Өчпочмак»",
+            "category": "sweets",
+            "short": "Треугольник, как настоящий эчпочмак",
+            "description": "Шоколадный десерт в форме эчпочмака, в коробке-треугольнике с лентой.",
+            "price": null,
+            "priceFrom": false,
+            "weight": "",
+            "lined": null,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [
+                "img/products/echpochmak-desert-1.webp"
+            ],
+            "video": null,
+            "featured": false,
+            "for": [
+                "friend",
+                "kid"
+            ],
+            "wow": false,
+            "gift": "Эчпочмак, но шоколадный"
+        },
+        {
+            "id": "chak-chak-kakao",
+            "hidden": false,
+            "name": "Чак-чак с какао",
+            "category": "sweets",
+            "short": "Шоколадный вкус, коробка 300 г",
+            "description": "Чак-чак с какао — для тех, кто любит к чаю шоколадное. Коробка 300 г.",
+            "price": 400,
+            "priceFrom": false,
+            "weight": "300 г",
+            "lined": null,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [],
+            "video": null,
+            "featured": false,
+            "for": [
+                "friend",
+                "kid",
+                "self"
+            ],
+            "wow": false,
+            "gift": "Чак-чак для сладкоежек"
+        },
+        {
+            "id": "fruktovaya-kolbasa",
+            "hidden": false,
+            "name": "Фруктовая колбаса",
+            "category": "sweets",
+            "short": "Сладость к чаю",
+            "description": "Фруктовая колбаса — сладость к чаю, нарезается кружочками.",
+            "price": 350,
+            "priceFrom": false,
+            "weight": "150 г",
+            "lined": null,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [],
+            "video": null,
+            "featured": false,
+            "for": [
+                "friend",
+                "kid",
+                "self"
+            ],
+            "wow": false,
+            "gift": "Необычная сладость к чаю"
+        },
+        {
+            "id": "myod",
+            "hidden": false,
+            "name": "Натуральный деревенский мёд",
+            "category": "honey",
+            "short": "С собственной пасеки",
+            "description": "Мёд с собственной пасеки в стеклянной банке с синей лентой.",
+            "price": 300,
+            "priceFrom": false,
+            "weight": "250 мл",
+            "lined": null,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [
+                "img/products/myod-1.webp",
+                "img/products/myod-2.webp",
+                "img/products/myod-3.webp"
+            ],
+            "video": null,
+            "featured": true,
+            "for": [
+                "mom",
+                "colleague",
+                "self"
+            ],
+            "wow": false,
+            "gift": "Мёд с пасеки — к чаю всей семьёй"
+        },
+        {
+            "id": "urbech",
+            "hidden": false,
+            "name": "Урбеч",
+            "category": "honey",
+            "short": "Шесть вкусов, перетёрт на жерновах",
+            "description": "Паста из орехов и семян, перетёртая на каменных жерновах. Шесть вкусов: кешью, фундук, арахис, кунжут, абрикос и ассорти.",
+            "price": 390,
+            "priceFrom": false,
+            "weight": "265 г",
+            "lined": null,
+            "priceNote": "",
+            "variants": [
+                {
+                    "label": "Арахис",
+                    "price": 390
+                },
+                {
+                    "label": "Кунжут",
+                    "price": 390
+                },
+                {
+                    "label": "Абрикос",
+                    "price": 390
+                },
+                {
+                    "label": "Фундук",
+                    "price": 400
+                },
+                {
+                    "label": "Ассорти",
+                    "price": 450
+                },
+                {
+                    "label": "Кешью",
+                    "price": 550
+                }
+            ],
+            "variantsWord": "вкусов",
+            "images": [
+                "img/products/urbech-1.webp",
+                "img/products/urbech-2.webp",
+                "img/products/urbech-3.webp"
+            ],
+            "video": null,
+            "featured": false,
+            "for": [
+                "mom",
+                "self"
+            ],
+            "wow": false,
+            "gift": "Ореховая паста к утренней каше"
+        },
+        {
+            "id": "emiz",
+            "hidden": false,
+            "name": "Эликсир «ЭмиЗ»",
+            "category": "drinks",
+            "short": "Безалкогольный, из винограда",
+            "description": "Безалкогольный концентрат из винограда в бутылке с бугельной пробкой — так написано на этикетке. В магазине им угощают гостей вместе с чаем. Три объёма.",
+            "price": 2100,
+            "priceFrom": false,
+            "weight": "",
+            "lined": null,
+            "priceNote": "",
+            "variants": [
+                {
+                    "label": "0,33 л",
+                    "price": 2100
+                },
+                {
+                    "label": "0,5 л",
+                    "price": 2300
+                },
+                {
+                    "label": "0,75 л",
+                    "price": 2400
+                }
+            ],
+            "variantsWord": "",
+            "images": [
+                "img/products/emiz-1.webp",
+                "img/products/emiz-2.webp",
+                "img/products/emiz-3.webp"
+            ],
+            "video": null,
+            "featured": false,
+            "for": [
+                "mom",
+                "colleague",
+                "friend"
+            ],
+            "wow": true,
+            "gift": "Им угощают гостей в самом магазине"
+        },
+        {
+            "id": "kvas",
+            "hidden": false,
+            "name": "Казанский квас",
+            "category": "drinks",
+            "short": "Холодный — из холодильника в зале",
+            "description": "Домашний квас в литровых бутылках — берите холодным из холодильника в зале.",
+            "price": 270,
+            "priceFrom": false,
+            "weight": "1 л",
+            "lined": null,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [
+                "img/products/kvas-1.webp"
+            ],
+            "video": null,
+            "featured": false,
+            "for": [
+                "friend",
+                "self"
+            ],
+            "wow": false,
+            "gift": "Казань на вкус — прямо в дороге"
+        },
+        {
+            "id": "limonad-bazr",
+            "hidden": false,
+            "name": "Лимонад «BAZR»",
+            "category": "drinks",
+            "short": "В стеклянной бутылке 0,5 л",
+            "description": "Лимонад «BAZR» в стеклянной бутылке с бугельной пробкой.",
+            "price": 190,
+            "priceFrom": false,
+            "weight": "0,5 л",
+            "lined": null,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [
+                "img/products/limonad-bazr-1.webp"
+            ],
+            "video": null,
+            "featured": false,
+            "for": [
+                "friend",
+                "kid",
+                "self"
+            ],
+            "wow": false,
+            "gift": "Красивая бутылка — и вкусно"
+        },
+        {
+            "id": "tatarskiy-limonad",
+            "hidden": false,
+            "name": "Татарский лимонад",
+            "category": "drinks",
+            "short": "Литровая бутылка",
+            "description": "Татарский лимонад в литровой бутылке.",
+            "price": 300,
+            "priceFrom": false,
+            "weight": "1 л",
+            "lined": null,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [],
+            "video": null,
+            "featured": false,
+            "for": [
+                "friend",
+                "kid",
+                "self"
+            ],
+            "wow": false,
+            "gift": "Холодный лимонад в дорогу"
+        },
+        {
+            "id": "kazylyk",
+            "hidden": false,
+            "name": "Казылык",
+            "category": "meat",
+            "short": "Татарская вяленая колбаса",
+            "description": "Казылык — татарская вяленая колбаса, традиционное угощение праздничного стола. Три веса: 140, 220 и 300 г.",
+            "price": 750,
+            "priceFrom": false,
+            "weight": "",
+            "lined": null,
+            "priceNote": "",
+            "variants": [
+                {
+                    "label": "140 г",
+                    "price": 750
+                },
+                {
+                    "label": "220 г",
+                    "price": 750
+                },
+                {
+                    "label": "300 г",
+                    "price": 850
+                }
+            ],
+            "variantsWord": "",
+            "images": [],
+            "video": null,
+            "featured": false,
+            "for": [
+                "mom",
+                "colleague",
+                "friend"
+            ],
+            "wow": false,
+            "gift": "Традиционный татарский деликатес"
+        },
+        {
+            "id": "sudzhuk",
+            "hidden": false,
+            "name": "Суджук",
+            "category": "meat",
+            "short": "Вяленая колбаса",
+            "description": "Суджук — вяленая колбаса, 160 г.",
+            "price": 520,
+            "priceFrom": false,
+            "weight": "160 г",
+            "lined": null,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [],
+            "video": null,
+            "featured": false,
+            "for": [
+                "colleague",
+                "friend",
+                "self"
+            ],
+            "wow": false,
+            "gift": "К столу и в дорогу"
+        },
+        {
+            "id": "sunduk-super-vip",
+            "hidden": false,
+            "name": "Сундук SUPER VIP",
+            "category": "chests",
+            "short": "Метровый сундук приданого, под заказ",
+            "description": "Большой метровый татарский сундук ручной работы — сундук приданого. Длина 100 см, ширина 50 см, высота 40 см. Только под заказ: без обшивки — от 7 до 14 дней, с внутренней обшивкой (бархат или ткань) — от 14 дней.",
+            "price": 19000,
+            "priceFrom": false,
+            "weight": "100 × 50 × 40 см",
+            "lined": 56000,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [
+                "img/products/sunduk-super-vip-1.webp",
+                "img/products/sunduk-super-vip-2.webp",
+                "img/products/sunduk-super-vip-3.webp",
+                "img/products/sunduk-super-vip-4.webp"
+            ],
+            "video": null,
+            "featured": true,
+            "for": [
+                "mom",
+                "friend"
+            ],
+            "wow": true,
+            "gift": "Сундук приданого — на никах"
+        },
+        {
+            "id": "sunduk-premium",
+            "hidden": false,
+            "name": "Сундук PREMIUM",
+            "category": "chests",
+            "short": "Большой сундук ручной работы",
+            "description": "Большой татарский сундук ручной работы: длина 75 см, ширина 40 см, высота 38 см.",
+            "price": 16000,
+            "priceFrom": false,
+            "weight": "75 × 40 × 38 см",
+            "lined": null,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [
+                "img/products/sunduk-premium-1.webp"
+            ],
+            "video": null,
+            "featured": false,
+            "for": [
+                "mom",
+                "friend"
+            ],
+            "wow": true,
+            "gift": "Большой сундук ручной работы"
+        },
+        {
+            "id": "sunduk-vip",
+            "hidden": false,
+            "name": "Сундук VIP",
+            "category": "chests",
+            "short": "Внутрь помещаются гостинцы",
+            "description": "Татарский сундук ручной работы 36 × 27 × 20 см. Внутрь помещаются гостинцы — можно собрать подарок с чаем, мёдом и сладостями.",
+            "price": 9000,
+            "priceFrom": false,
+            "weight": "36 × 27 × 20 см",
+            "lined": 15000,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [
+                "img/products/sunduk-vip-1.webp",
+                "img/products/sunduk-vip-2.webp",
+                "img/products/sunduk-vip-3.webp",
+                "img/products/sunduk-vip-4.webp"
+            ],
+            "video": null,
+            "featured": false,
+            "for": [
+                "mom",
+                "colleague",
+                "friend"
+            ],
+            "wow": true,
+            "gift": "Сундук, в который соберём гостинцы"
+        },
+        {
+            "id": "sunduk-hanskiy",
+            "hidden": false,
+            "name": "Ханский сундук",
+            "category": "chests",
+            "short": "Внутрь помещаются гостинцы",
+            "description": "Татарский сундук ручной работы 30 × 20 × 17 см. Внутрь помещаются гостинцы — можно собрать подарок.",
+            "price": 5000,
+            "priceFrom": false,
+            "weight": "30 × 20 × 17 см",
+            "lined": 11000,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [
+                "img/products/sunduk-hanskiy-1.webp",
+                "img/products/sunduk-hanskiy-2.webp",
+                "img/products/sunduk-hanskiy-3.webp",
+                "img/products/sunduk-hanskiy-4.webp"
+            ],
+            "video": null,
+            "featured": false,
+            "for": [
+                "mom",
+                "colleague"
+            ],
+            "wow": true,
+            "gift": "Сундук с гостинцами внутри"
+        },
+        {
+            "id": "sunduk-syuyumbike",
+            "hidden": false,
+            "name": "Сундук «Сөембикә»",
+            "category": "chests",
+            "short": "Внутрь помещаются гостинцы",
+            "description": "Татарский сундук ручной работы 25 × 14 × 12 см. Внутрь помещаются гостинцы — можно собрать небольшой подарок.",
+            "price": 4000,
+            "priceFrom": false,
+            "weight": "25 × 14 × 12 см",
+            "lined": 10000,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [
+                "img/products/sunduk-syuyumbike-1.webp",
+                "img/products/sunduk-syuyumbike-2.webp",
+                "img/products/sunduk-syuyumbike-3.webp",
+                "img/products/sunduk-syuyumbike-4.webp"
+            ],
+            "video": null,
+            "featured": false,
+            "for": [
+                "mom",
+                "colleague",
+                "friend"
+            ],
+            "wow": true,
+            "gift": "Небольшой сундук для гостинцев"
+        },
+        {
+            "id": "sunduk-suvenirny",
+            "hidden": false,
+            "name": "Сувенирный сундук",
+            "category": "chests",
+            "short": "Подарок сам по себе",
+            "description": "Маленький татарский сундук ручной работы 20 × 10 × 8 см. Это подарок сам по себе — гостинцы в него уже не помещаются.",
+            "price": 3000,
+            "priceFrom": false,
+            "weight": "20 × 10 × 8 см",
+            "lined": 9500,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [
+                "img/products/sunduk-suvenirny-1.webp",
+                "img/products/sunduk-suvenirny-2.webp",
+                "img/products/sunduk-suvenirny-3.webp"
+            ],
+            "video": null,
+            "featured": false,
+            "for": [
+                "colleague",
+                "friend",
+                "kid"
+            ],
+            "wow": true,
+            "gift": "Маленький сундук на память о Казани"
+        },
+        {
+            "id": "novogodniy-boks",
+            "hidden": false,
+            "name": "Новогодний бокс с наполнением",
+            "category": "gifts",
+            "short": "Чай, мёд и пряники в деревянной коробке",
+            "description": "Новогодний подарок в деревянной коробке: душистый травяной чай, натуральный деревенский мёд и имбирные пряники. Наполнение уточняйте при заказе.",
+            "price": 1290,
+            "priceFrom": false,
+            "weight": "",
+            "lined": null,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [
+                "img/products/novogodniy-boks-1.webp",
+                "img/products/novogodniy-boks-2.webp"
+            ],
+            "video": null,
+            "featured": true,
+            "for": [
+                "mom",
+                "colleague",
+                "friend",
+                "kid"
+            ],
+            "wow": true,
+            "gift": "Готовый новогодний подарок"
+        },
+        {
+            "id": "keramika",
+            "hidden": false,
+            "name": "Подарочный набор «Керамика»",
+            "category": "gifts",
+            "short": "Сервиз в татарском стиле ручной работы",
+            "description": "Сервиз в татарском стиле: чайник и чашки с расписными тюльпанами. Каждую деталь мастер расписывает вручную.",
+            "price": 7500,
+            "priceFrom": false,
+            "weight": "",
+            "lined": null,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [
+                "img/products/keramika-1.webp",
+                "img/products/keramika-2.webp"
+            ],
+            "video": null,
+            "featured": false,
+            "for": [
+                "mom",
+                "friend"
+            ],
+            "wow": true,
+            "gift": "Сервиз, который останется в семье"
+        },
+        {
+            "id": "nabor-milli",
+            "hidden": false,
+            "name": "Подарочный набор «Милли»",
+            "category": "gifts",
+            "short": "В цветах флага Татарстана — наполнение на выбор",
+            "description": "Подарочный набор «Милли» — воплощение любви к Республике Татарстан. Дизайн выполнен в цветах триколора флага республики. В бокс можно положить чай, травяные сборы, мёд, сбитень, пасты и национальные сладости — получится подарок, отражающий богатство татарской гастрономической культуры. Отлично подойдёт и как корпоративный подарок.",
+            "price": 2100,
+            "priceFrom": true,
+            "weight": "",
+            "lined": null,
+            "priceNote": "до 3 500 ₽ — зависит от наполнения",
+            "variants": [],
+            "variantsWord": "",
+            "images": [
+                "img/products/nabor-milli-1.webp",
+                "img/products/nabor-milli-2.webp",
+                "img/products/nabor-milli-3.webp",
+                "img/products/nabor-milli-4.webp",
+                "img/products/nabor-milli-5.webp"
+            ],
+            "video": null,
+            "featured": false,
+            "for": [
+                "mom",
+                "colleague",
+                "kid",
+                "self"
+            ],
+            "wow": true,
+            "gift": "Набор в цветах флага Татарстана"
+        },
+        {
+            "id": "sunduk-napolnenie",
+            "hidden": false,
+            "name": "Татарский сундук с наполнением",
+            "category": "gifts",
+            "short": "Сундук, а внутри — гостинцы",
+            "description": "Белый сундук с золотой чеканкой, а внутри — чай, мёд, сладости и сувенир.",
+            "price": 6500,
+            "priceFrom": false,
+            "weight": "6 кг",
+            "lined": null,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [
+                "img/products/sunduk-napolnenie-1.webp"
+            ],
+            "video": null,
+            "featured": false,
+            "for": [
+                "colleague",
+                "friend",
+                "kid",
+                "self"
+            ],
+            "wow": true,
+            "gift": "Сразу и сундук, и всё к чаю"
+        },
+        {
+            "id": "tatarskiy-domik",
+            "hidden": false,
+            "name": "Татарский домик",
+            "category": "souvenirs",
+            "short": "Ночник или копилка — ручная работа",
+            "description": "Татарские домики ручной работы с резными наличниками. Домик-ночник даёт мягкий свет, домик-копилка — для монет и мечт. Есть маленькие домики и мини-копилки.",
+            "price": 400,
+            "priceFrom": false,
+            "weight": "",
+            "lined": null,
+            "priceNote": "",
+            "variants": [
+                {
+                    "label": "Мини",
+                    "price": 400
+                },
+                {
+                    "label": "Мини-копилка",
+                    "price": 700
+                },
+                {
+                    "label": "Копилка",
+                    "price": 2500
+                },
+                {
+                    "label": "Ночник",
+                    "price": 3000
+                }
+            ],
+            "variantsWord": "",
+            "images": [
+                "img/products/tatarskiy-domik-1.webp",
+                "img/products/tatarskiy-domik-2.webp",
+                "img/products/tatarskiy-domik-3.webp"
+            ],
+            "video": null,
+            "featured": true,
+            "for": [
+                "mom",
+                "friend",
+                "kid"
+            ],
+            "wow": false,
+            "gift": "Домик-ночник — уют на всю зиму"
+        },
+        {
+            "id": "kotik",
+            "hidden": false,
+            "name": "Мягкая игрушка «Мяу»",
+            "category": "souvenirs",
+            "short": "Котик с нашивкой «Котик из Казани»",
+            "description": "Серый плюшевый кот с круглой нашивкой «Котик из Казани».",
+            "price": 600,
+            "priceFrom": false,
+            "weight": "",
+            "lined": null,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [
+                "img/products/kotik-1.webp",
+                "img/products/kotik-2.webp"
+            ],
+            "video": null,
+            "featured": false,
+            "for": [
+                "kid"
+            ],
+            "wow": false,
+            "gift": "Мягкий друг «из Казани»"
+        },
+        {
+            "id": "kotik-brelok",
+            "hidden": false,
+            "name": "Брелок «Котик»",
+            "category": "souvenirs",
+            "short": "Держит эчпочмак — как положено",
+            "description": "Брелок-котик, который обнимает эчпочмак. Есть чёрный, бежевый и рыжий.",
+            "price": 500,
+            "priceFrom": false,
+            "weight": "",
+            "lined": null,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [
+                "img/products/kotik-brelok-1.webp",
+                "img/products/kotik-brelok-2.webp",
+                "img/products/kotik-brelok-3.webp"
+            ],
+            "video": null,
+            "featured": false,
+            "for": [
+                "colleague",
+                "friend",
+                "kid"
+            ],
+            "wow": false,
+            "gift": "На ключи или рюкзак"
+        },
+        {
+            "id": "tarelka",
+            "hidden": false,
+            "name": "Сувенирная тарелка",
+            "category": "souvenirs",
+            "short": "Кремль, Кул Шариф, старые улицы",
+            "description": "Сувенирная тарелка с видами Казани — цветная или в сепии. Большая и маленькая.",
+            "price": 500,
+            "priceFrom": false,
+            "weight": "",
+            "lined": null,
+            "priceNote": "",
+            "variants": [
+                {
+                    "label": "Маленькая",
+                    "price": 500
+                },
+                {
+                    "label": "Большая",
+                    "price": 800
+                }
+            ],
+            "variantsWord": "",
+            "images": [
+                "img/products/tarelka-1.webp",
+                "img/products/tarelka-2.webp",
+                "img/products/tarelka-3.webp"
+            ],
+            "video": null,
+            "featured": false,
+            "for": [
+                "mom",
+                "colleague"
+            ],
+            "wow": false,
+            "gift": "Казань на стене кухни"
+        },
+        {
+            "id": "magnit",
+            "hidden": false,
+            "name": "Магнит из Казани",
+            "category": "souvenirs",
+            "short": "Большой и маленький",
+            "description": "Магнит на память о Казани — большой и маленький. На полке есть вышитые вручную — с тюльпаном и татарским узором.",
+            "price": 250,
+            "priceFrom": false,
+            "weight": "",
+            "lined": null,
+            "priceNote": "",
+            "variants": [
+                {
+                    "label": "Маленький",
+                    "price": 250
+                },
+                {
+                    "label": "Большой",
+                    "price": 300
+                }
+            ],
+            "variantsWord": "",
+            "images": [
+                "img/products/magnit-1.webp",
+                "img/products/magnit-2.webp",
+                "img/products/magnit-3.webp"
+            ],
+            "video": null,
+            "featured": false,
+            "for": [
+                "mom",
+                "colleague",
+                "friend"
+            ],
+            "wow": false,
+            "gift": "Маленький, но на память"
+        },
+        {
+            "id": "shoper",
+            "hidden": false,
+            "name": "Сумка-шопер с афоризмами",
+            "category": "souvenirs",
+            "short": "«Татары на 80% состоят из чая»",
+            "description": "Холщовая сумка с надписями: «Татары на 80% состоят из чая», «Татары могут не поесть, а чай попьют обязательно!» и другими.",
+            "price": 700,
+            "priceFrom": false,
+            "weight": "",
+            "lined": null,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [
+                "img/products/shoper-1.webp",
+                "img/products/shoper-2.webp",
+                "img/products/shoper-3.webp",
+                "img/products/shoper-4.webp"
+            ],
+            "video": null,
+            "featured": false,
+            "for": [
+                "friend",
+                "self"
+            ],
+            "wow": false,
+            "gift": "Смешно — и каждый день с собой"
+        },
+        {
+            "id": "bannaya-shapka",
+            "hidden": false,
+            "name": "Банная шапка «Җиңел пар белән!»",
+            "category": "souvenirs",
+            "short": "«С лёгким паром!» по-татарски",
+            "description": "Войлочная шапка для бани с вышитым тюльпаном и надписью «Җиңел пар белән!» — «С лёгким паром!».",
+            "price": 500,
+            "priceFrom": false,
+            "weight": "",
+            "lined": null,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [
+                "img/products/bannaya-shapka-1.webp"
+            ],
+            "video": null,
+            "featured": false,
+            "for": [
+                "friend",
+                "self"
+            ],
+            "wow": false,
+            "gift": "Для тех, кто любит баню"
+        },
+        {
+            "id": "tatarskoe-zerkalo",
+            "hidden": false,
+            "name": "Татарское зеркало",
+            "category": "souvenirs",
+            "short": "Зеркало в татарском стиле",
+            "description": "Зеркало в татарском стиле.",
+            "price": 2200,
+            "priceFrom": false,
+            "weight": "",
+            "lined": null,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [],
+            "video": null,
+            "featured": false,
+            "for": [
+                "mom",
+                "friend"
+            ],
+            "wow": true,
+            "gift": "Красивая вещь для дома"
+        },
+        {
+            "id": "igrushka-treugolnik",
+            "hidden": false,
+            "name": "Мягкая игрушка «Треугольник»",
+            "category": "souvenirs",
+            "short": "Мягкий татарский треугольник",
+            "description": "Мягкая игрушка-треугольник.",
+            "price": 1200,
+            "priceFrom": false,
+            "weight": "",
+            "lined": null,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [],
+            "video": null,
+            "featured": false,
+            "for": [
+                "friend",
+                "kid"
+            ],
+            "wow": false,
+            "gift": "Треугольник, который можно обнять"
+        },
+        {
+            "id": "brelok-treugolnik",
+            "hidden": false,
+            "name": "Брелок «Треугольник»",
+            "category": "souvenirs",
+            "short": "На ключи или рюкзак",
+            "description": "Брелок-треугольник на ключи или рюкзак.",
+            "price": 250,
+            "priceFrom": false,
+            "weight": "",
+            "lined": null,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [],
+            "video": null,
+            "featured": false,
+            "for": [
+                "colleague",
+                "friend",
+                "kid"
+            ],
+            "wow": false,
+            "gift": "Маленький сувенир для всех"
+        },
+        {
+            "id": "dzhutovoe-mylo",
+            "hidden": false,
+            "name": "Джутовое мыло",
+            "category": "souvenirs",
+            "short": "Мыло в джутовом мешочке",
+            "description": "Мыло в джутовом мешочке.",
+            "price": 400,
+            "priceFrom": false,
+            "weight": "",
+            "lined": null,
+            "priceNote": "",
+            "variants": [],
+            "variantsWord": "",
+            "images": [],
+            "video": null,
+            "featured": false,
+            "for": [
+                "mom",
+                "colleague",
+                "friend"
+            ],
+            "wow": false,
+            "gift": "Приятная мелочь в подарок"
+        }
+    ],
+    "categories": [
+        {
+            "id": "tea",
+            "name": "Чай",
+            "tone": "sky"
+        },
+        {
+            "id": "sweets",
+            "name": "Сладости",
+            "tone": "rose"
+        },
+        {
+            "id": "honey",
+            "name": "Мёд и урбеч",
+            "tone": "lime"
+        },
+        {
+            "id": "drinks",
+            "name": "Напитки",
+            "tone": "mint"
+        },
+        {
+            "id": "meat",
+            "name": "Казылык и суджук",
+            "tone": "rose"
+        },
+        {
+            "id": "chests",
+            "name": "Сундуки",
+            "tone": "lilac"
+        },
+        {
+            "id": "gifts",
+            "name": "Подарочные наборы",
+            "tone": "lime"
+        },
+        {
+            "id": "souvenirs",
+            "name": "Сувениры",
+            "tone": "sky"
+        }
+    ],
+    "catalog": {
+        "label": "Каталог",
+        "title": "Кучтәнәч",
+        "lead": "— по-татарски гостинец, который везут родным. Вот что можно увезти.",
+        "all": "Все",
+        "more": "Это не всё — на полках больше. Варенье из сосновых шишек, сезонные наборы — спросите у продавца",
+        "msg": "Здравствуйте! Что сейчас есть на полках?",
+        "howLabel": "Как купить",
+        "how": "Приходите на Межлаука, 6 — можно попробовать. Или напишите: соберём и доставим по Татарстану и России."
+    },
+    "builder": {
+        "show": true,
+        "items": [
+            "chak-chak",
+            "chay-bogatyh-tatar",
+            "kazanskiy-chay",
+            "sbiten",
+            "myod",
+            "urbech",
+            "blue-tea",
+            "shcherbet",
+            "chay-milli",
+            "findi",
+            "pryaniki",
+            "kotik-brelok",
+            "magnit",
+            "tarelka"
+        ],
+        "kinds": [
+            {
+                "name": "VIP",
+                "label": "VIP · 36×27×20",
+                "clip": "vip",
+                "photo": null,
+                "alt": "Сундук VIP, 36 × 27 × 20 см, открывается — внутри дерево, без обшивки"
+            },
+            {
+                "name": "Ханский",
+                "label": "Ханский · 30×20×17",
+                "clip": "hanskiy",
+                "photo": null,
+                "alt": "Ханский сундук, 30 × 20 × 17 см, открывается — без обшивки"
+            },
+            {
+                "name": "Сөембикә",
+                "label": "Сөембикә · 25×14×12",
+                "clip": "gold",
+                "photo": null,
+                "alt": "Сундук «Сөембикә», 25 × 14 × 12 см, открывается — без обшивки"
+            },
+            {
+                "name": "набор «Милли»",
+                "label": "Набор «Милли»",
+                "clip": "photo",
+                "photo": "img/products/nabor-milli-1.webp",
+                "alt": "Подарочный набор «Милли» в цветах флага Татарстана"
+            }
+        ],
+        "title": "Собери *кучтәнәч* в сундук",
+        "text": "Откройте сундук и нажимайте на гостинцы — они лягут внутрь. Список отправьте продавцу в WhatsApp или Max — он соберёт.",
+        "hint": "Нажмите — сундук откроется",
+        "open": "Открыть сундук",
+        "close": "Закрыть сундук",
+        "source": "Настоящие сундуки магазина — у каждого свой ролик, без обшивки",
+        "empty": "В сундуке пока пусто",
+        "note": "Точную стоимость назовём в ответ — она зависит от сундука и наполнения."
+    },
+    "chests": {
+        "rows": [
+            {
+                "product": "sunduk-super-vip",
+                "name": "SUPER VIP",
+                "note": "Метровый сундук приданого. Только под заказ",
+                "fits": false
+            },
+            {
+                "product": "sunduk-premium",
+                "name": "PREMIUM",
+                "note": "Большой сундук",
+                "fits": false
+            },
+            {
+                "product": "sunduk-vip",
+                "name": "VIP",
+                "note": "Внутрь помещаются гостинцы",
+                "fits": true
+            },
+            {
+                "product": "sunduk-hanskiy",
+                "name": "Ханский",
+                "note": "Внутрь помещаются гостинцы",
+                "fits": true
+            },
+            {
+                "product": "sunduk-syuyumbike",
+                "name": "Сөембикә",
+                "note": "Внутрь помещаются гостинцы",
+                "fits": true
+            },
+            {
+                "product": "sunduk-suvenirny",
+                "name": "Сувенирный",
+                "note": "Подарок сам по себе — гостинцы уже не помещаются",
+                "fits": false
+            }
+        ],
+        "label": "Изготовление под заказ",
+        "title": "Татарские национальные сундуки ручной работы",
+        "text": "Цены — за пустой сундук, без наполнения. Обшивка внутри — бархат или ткань.",
+        "terms": [
+            {
+                "t": "*Без обшивки* — от 7 до 14 дней"
+            },
+            {
+                "t": "*С обшивкой* — от 14 дней"
+            },
+            {
+                "t": "Возможно, есть готовые сундуки — уточняйте"
+            }
+        ],
+        "stackImg": "img/products/sunduki-razmery-1.webp",
+        "stackText": "Размеры рядом: Сувенирный, Сөембикә, Ханский, VIP",
+        "liningImg": "img/products/sunduk-obshivka-1.webp",
+        "liningText": "Так выглядит обшивка из бархата",
+        "msg": "Здравствуйте! Хочу заказать татарский сундук. Подскажите по размерам и срокам."
+    },
+    "chest": {
+        "label": "Татарские сундуки ручной работы",
+        "title": "Две недели *ручной работы* на один сундук",
+        "lead": "Каждый сантиметр мастер чеканит вручную. С таким сундуком наши бабушки выходили замуж. Сегодня его дарят на никах, юбилеи и просто тем, кого любят.",
+        "facts": [
+            {
+                "t": "Сундуки под заказ — 6 размеров",
+                "v": "3 000 – 19 000 ₽"
+            },
+            {
+                "t": "С внутренней обшивкой",
+                "v": "9 500 – 56 000 ₽"
+            },
+            {
+                "t": "Подарочный набор «Милли»",
+                "v": "2 100 – 3 500 ₽"
+            }
+        ],
+        "btn": "Размеры и цены",
+        "video": "video/sunduki.mp4",
+        "videoAlt": "Сундуки ручной чеканки в зале магазина",
+        "bg": "video/chekanka.mp4"
+    },
+    "gift": {
+        "show": true,
+        "label": "Подарок",
+        "title": "Что привезти из *Казани?*",
+        "lead": "Два вопроса — и поставим на полку три гостинца. Не угадаем — угадает продавец.",
+        "q1": "Кому?",
+        "who": {
+            "mom": "Маме или бабушке",
+            "colleague": "Коллеге",
+            "friend": "Другу",
+            "kid": "Ребёнку",
+            "self": "Себе"
+        },
+        "q2": "Сколько готовы потратить?",
+        "budget": {
+            "low": "До 500 ₽",
+            "mid": "500–1 500 ₽",
+            "high": "Хочу удивить"
+        },
+        "low": 500,
+        "mid": 1500,
+        "empty": "Выберите, кому и сколько, — здесь появятся три гостинца с полки.",
+        "note": "Спросим, что есть сегодня, и отложим до вашего прихода."
+    },
+    "hero": {
+        "hello": "Рәхим итегез!",
+        "title": "Дом *татарской* продукции",
+        "lead": "Всё, что на полках, сделано в Татарстане. Заходите — сначала нальём чаю.",
+        "btn": "Смотреть каталог",
+        "link": "Как дойти",
+        "facts": [
+            {
+                "t": "Только Татарстан"
+            },
+            {
+                "t": "Халяль"
+            },
+            {
+                "t": "Можно попробовать"
+            },
+            {
+                "t": "Доставка по России"
+            }
+        ],
+        "photo": "img/facade/hero-bg.webp",
+        "photoMobile": "img/facade/hero-bg-m.webp",
+        "alt": "Вход в «Дом татарской продукции» вечером: подсвеченное крыльцо, открытая дверь, над входом вывеска и печать ЧайЧак"
+    },
+    "hall": {
+        "show": true,
+        "label": "Зал",
+        "title": "Прогулка по *дому*",
+        "lead": "Белые стены, полки из белёного дерева и полотна с орнаментом. Нажмите на бутон — расскажем, что на этой полке.",
+        "photo": "img/hall/hall-main.webp",
+        "alt": "Зал магазина: слева стеллажи с чаем и игрушками, в центре прилавок с чак-чаком, справа холодильник с напитками, под потолком белые драпировки",
+        "zones": [
+            {
+                "title": "Чай и травы",
+                "note": "Стеллажи слева: купажи, прессованный чай, сбитень",
+                "text": "Стеллажи слева: «Чай Богатых Татар», прессованный казанский, синий чай, сбитень.",
+                "cat": "tea",
+                "x": 17,
+                "y": 45
+            },
+            {
+                "title": "Чак-чак и сладости",
+                "note": "Прилавок в центре — горы чак-чака, его дают попробовать",
+                "text": "Прилавок в центре — горы свежего чак-чака. Здесь же и дают попробовать.",
+                "cat": "sweets",
+                "x": 58,
+                "y": 56
+            },
+            {
+                "title": "Квас и напитки",
+                "note": "Холодильник справа",
+                "text": "Холодильник справа: казанский домашний квас — берите холодным.",
+                "cat": "drinks",
+                "x": 91,
+                "y": 47
+            },
+            {
+                "title": "Сувениры",
+                "note": "Котики, магниты, тарелки — наверху и у окна",
+                "text": "Котики с эчпочмаком, вышитые магниты, тарелки и шоперы.",
+                "cat": "souvenirs",
+                "x": 13,
+                "y": 17
+            },
+            {
+                "title": "Сундуки",
+                "note": "Внизу у стены — золотые и зелёные, чеканка вручную",
+                "text": "Внизу у стены — сундуки ручной чеканки, золотые и зелёные.",
+                "cat": "chests",
+                "x": 13,
+                "y": 82
+            }
+        ],
+        "pledgeLabel": "Только Татарстан",
+        "pledge": "На наших полках нет ничего привезённого. Только то, что сделали *в Татарстане* местные мастера и компании.",
+        "tags": [
+            {
+                "t": "Сделано в Татарстане",
+                "v": "только местное производство"
+            },
+            {
+                "t": "Можно попробовать",
+                "v": "дегустация прямо в зале"
+            },
+            {
+                "t": "Халяль",
+                "v": "так и отмечено на картах"
+            },
+            {
+                "t": "Доставим",
+                "v": "по Татарстану и всей России"
+            }
+        ],
+        "ribbonTitle": "Ещё кадры из дома",
+        "ribbonHint": "тяните ленту или нажмите на кадр",
+        "ribbon": [
+            {
+                "img": "img/hall/hall-counter.webp",
+                "caption": "Прилавок с чак-чаком, за ним голубое полотно с орнаментом"
+            },
+            {
+                "img": "img/hall/hall-shelf.webp",
+                "caption": "Стеллаж: игрушки, чай, мёд, урбеч и шоперы"
+            },
+            {
+                "img": "img/hall/hall-shelf-2.webp",
+                "caption": "Второй стеллаж с чаем и сувенирами"
+            },
+            {
+                "img": "img/hall/hall-evening.webp",
+                "caption": "Зал вечером: гирлянда на окне и полотна у стены"
+            },
+            {
+                "img": "img/polotna/hero-polotno.webp",
+                "caption": "Голубое полотно с орнаментом — висит у стены в зале"
+            }
+        ]
+    },
+    "sketch": {
+        "show": true,
+        "label": "Как придумали этот зал",
+        "title": "Сначала был эскиз. Теперь это дом, куда можно зайти",
+        "text": "Дизайнер нарисовал полотна у стен и белые драпировки под потолком. Сравните сами.",
+        "before": "img/polotna/eskiz.webp",
+        "beforeTag": "эскиз",
+        "beforeAlt": "Эскиз зала: полотна с орнаментом у стен, белые драпировки под потолком, прилавок и сундуки",
+        "after": "img/hall/hall-counter.webp",
+        "afterTag": "стало",
+        "afterAlt": "Тот же зал сегодня: прилавок с чак-чаком и голубое полотно за ним"
+    },
+    "treat": {
+        "show": true,
+        "label": "Угощение",
+        "title": "Сначала *угостим*",
+        "lead": "Об этом пишут почти все, кто у нас был. Поэтому расскажем по порядку.",
+        "scenes": [
+            {
+                "img": "img/hall/hall-evening.webp",
+                "title": "Вы входите",
+                "text": "Звенит дверь, играет тихая музыка.",
+                "alt": "Вечерний зал: светится гирлянда на окне, у стены висят полотна с орнаментом"
+            },
+            {
+                "img": "img/hall/brand-cup.webp",
+                "title": "Вам наливают горячий татарский чай",
+                "text": "Так встречают каждого гостя — даже если вы зашли просто посмотреть.",
+                "alt": "Пожилой мужчина в тюбетейке держит белую чашку с зелёным логотипом ЧайЧак"
+            },
+            {
+                "img": "img/products/chak-chak-2.webp",
+                "title": "И угощают свежим чак-чаком",
+                "text": "Свежим. Попробуйте, а потом решайте.",
+                "alt": "Три коробки чак-чака на фоне полотна с орнаментом"
+            }
+        ],
+        "line": "В татарском доме гостя сначала угощают. У нас так же.",
+        "quotes": [
+            {
+                "text": "Всех посетителей угощают горячим вкусным татарским чаем",
+                "author": "Алина"
+            },
+            {
+                "text": "Приехали с Чебоксар ради Чак Чака, спасибо",
+                "author": "Игорь"
+            },
+            {
+                "text": "Накормил чак-чаком и напоил очень вкусным чаем!",
+                "author": "Елизавета"
+            }
+        ]
+    },
+    "reviews": {
+        "show": true,
+        "label": "Гости",
+        "title": "Что говорят *гости*",
+        "items": [
+            {
+                "text": "Всех посетителей угощают горячим вкусным татарским чаем",
+                "author": "Алина"
+            },
+            {
+                "text": "Помогли подобрать подарок, и точно угадали, именинник был в восторге!",
+                "author": "Эмиль"
+            },
+            {
+                "text": "Маленький уютный магазинчик, звучит приятная музыка",
+                "author": "Надежда"
+            },
+            {
+                "text": "Попала на дегустацию вкусного шоколадного чак-чака! …варенье с шишками, просто бомба",
+                "author": "Аида"
+            },
+            {
+                "text": "Продавец Ихсан помог с выбором вкусного чая, угостили Чак Чаком",
+                "author": "Ксения"
+            },
+            {
+                "text": "За гостинцами сразу сюда, чак чак всегда свежий",
+                "author": "гость с Яндекс.Карт"
+            },
+            {
+                "text": "Приехали с Чебоксар ради Чак Чака, спасибо",
+                "author": "Игорь"
+            },
+            {
+                "text": "Сувениров очень много! Ассортимент хороший",
+                "author": "Залина"
+            },
+            {
+                "text": "Есть местный чай, мёд, сладости",
+                "author": "Анастасия"
+            },
+            {
+                "text": "Накормил чак-чаком и напоил очень вкусным чаем!",
+                "author": "Елизавета"
+            }
+        ]
+    },
+    "hours": [
+        {
+            "off": false,
+            "open": "09:00",
+            "close": "19:00"
+        },
+        {
+            "off": false,
+            "open": "09:00",
+            "close": "19:00"
+        },
+        {
+            "off": false,
+            "open": "09:00",
+            "close": "19:00"
+        },
+        {
+            "off": false,
+            "open": "09:00",
+            "close": "19:00"
+        },
+        {
+            "off": false,
+            "open": "09:00",
+            "close": "19:00"
+        },
+        {
+            "off": false,
+            "open": "09:00",
+            "close": "19:00"
+        },
+        {
+            "off": false,
+            "open": "10:00",
+            "close": "18:00"
+        }
+    ],
+    "contacts": {
+        "phone": "+7 (962) 552-71-98",
+        "phone2": "+7 (950) 323-72-89",
+        "whatsapp": "",
+        "max": "https://max.ru/u/f9LHodD0cOIKUvjd7cvY-jWt1MK2R9RXixmPrLS16L-vmaucLIfczNHrqEA",
+        "telegram": "https://t.me/+79625527198",
+        "maxChannel": "https://max.ru/join/RmRO-5HBu2cf5paXd9XXNIRobAyyEQtSMSEj5DRW0_M",
+        "tgChannel": "https://t.me/TatarTeaStories",
+        "vk": "https://vk.ru/tatarteastories",
+        "city": "Казань",
+        "street": "ул. Мартына Межлаука, 6",
+        "route": "https://yandex.ru/maps/?rtext=~55.787984,49.110303",
+        "mapOid": "136296826032"
+    },
+    "visit": {
+        "label": "Как дойти",
+        "way": "Остановка «Педагогический институт» — 140 м · метро «Площадь Тукая» — около 1 км",
+        "photo": "img/facade/sign.webp",
+        "caption": "Ищите зелёную вывеску «Дом татарской продукции»",
+        "tags": [
+            {
+                "t": "Халяль"
+            },
+            {
+                "t": "Оплата картой и по QR"
+            },
+            {
+                "t": "Подарочная упаковка"
+            },
+            {
+                "t": "Подарочные сертификаты"
+            },
+            {
+                "t": "Доставка по России"
+            },
+            {
+                "t": "Можно с питомцем"
+            }
+        ],
+        "msg": "Здравствуйте! Подскажите, пожалуйста:"
+    },
+    "brand": {
+        "name": "Дом татарской продукции",
+        "header": "Дом татарской\nпродукции",
+        "logo": "img/brand/logo.webp"
+    },
+    "nav": {
+        "katalog": "Каталог",
+        "sunduki": "Сундуки",
+        "podarok": "Подарки",
+        "doyti": "Как дойти",
+        "ugoshchenie": "Угощение",
+        "write": "Написать"
+    },
+    "footer": {
+        "wish": "Бәхет, мәхәббәт, бәрәкәт!",
+        "wishRu": "счастья, любви и достатка вашему дому",
+        "brandText": "Корпоративные подарки, чайные стаканы и выездные чаепития —",
+        "brandName": "ЧайЧак stories",
+        "brandLink": "https://t.me/TatarTeaStories",
+        "copy": "Дом татарской продукции · ЧайЧак stories"
+    },
+    "seo": {
+        "title": "Дом татарской продукции — ЧайЧак stories, Казань",
+        "description": "Магазин на Мартына Межлаука, 6 в Казани: только то, что сделано в Татарстане. Чак-чак на мёду, татарский чай, мёд, урбеч, сундуки ручной чеканки и сувениры. Сначала нальём чаю — потом выбирайте.",
+        "ogText": "Всё, что на полках, сделано в Татарстане. Заходите на Мартына Межлаука, 6 — сначала нальём чаю.",
+        "image": "img/og-cover.jpg",
+        "url": "https://purich755.github.io/chaychakshop"
+    }
+}

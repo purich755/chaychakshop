@@ -1,0 +1,352 @@
+{
+  "_": "Что и как можно менять в админке. Читают и assets/admin.js (формы), и lib/validate.php (проверка перед записью). Типы: text, area, url, tel, num, price, time, bool, select, tone, checks, image, images, video, product, products, category, zones, hours, list, object.",
+  "tabs": [
+    {
+      "id": "products", "group": "Магазин", "title": "Товары", "special": "products",
+      "blocks": [
+        {
+          "key": "products", "title": "Товары", "type": "list", "max": 400, "min": 1, "itemLabel": "name", "one": "товар",
+          "fields": [
+            { "k": "id", "type": "id" },
+            { "k": "hidden", "label": "Скрыт с сайта", "type": "bool" },
+            { "k": "name", "label": "Название", "type": "text", "max": 90, "required": true, "group": "main" },
+            { "k": "category", "label": "Раздел каталога", "type": "category", "required": true, "group": "main" },
+            { "k": "short", "label": "Короткое описание", "type": "text", "max": 110, "required": true, "group": "main", "hint": "Одна строка под названием на карточке." },
+            { "k": "description", "label": "Подробное описание", "type": "area", "max": 1200, "group": "main", "hint": "Видно, когда открывают товар." },
+            { "k": "price", "label": "Цена, ₽", "type": "price", "group": "price", "hint": "Пусто — на сайте будет «цену подскажем в магазине»." },
+            { "k": "priceFrom", "label": "Писать «от» перед ценой", "type": "bool", "group": "price" },
+            { "k": "weight", "label": "Вес, объём или размер", "type": "text", "max": 60, "group": "price", "placeholder": "250 г" },
+            { "k": "lined", "label": "Цена с обшивкой, ₽ (для сундуков)", "type": "price", "group": "price", "only": "chests", "hint": "Попадёт и в карточку, и в таблицу «Размеры и цены»." },
+            { "k": "priceNote", "label": "Приписка под ценой", "type": "text", "max": 160, "group": "price", "placeholder": "например: зависит от наполнения" },
+            {
+              "k": "variants", "label": "Фасовки или сорта", "type": "list", "max": 30, "inline": true, "add": "+ Добавить фасовку", "group": "price",
+              "hint": "Если есть фасовки, на сайте показываются их цены. Больше четырёх — выбор появится в окне товара.",
+              "fields": [
+                { "k": "label", "label": "Фасовка", "type": "text", "max": 40, "required": true, "placeholder": "300 г" },
+                { "k": "price", "label": "Цена, ₽", "type": "price", "required": true }
+              ]
+            },
+            { "k": "variantsWord", "label": "Как назвать фасовки, если их больше четырёх", "type": "text", "max": 20, "group": "price", "placeholder": "сортов", "hint": "На карточке будет «8 сортов · от 300 ₽»." },
+            { "k": "images", "label": "Фото", "type": "images", "max": 12, "group": "media", "hint": "Первое фото — главное, второе видно при наведении. Лучше вертикальные. Без фото товар покажется этикеткой на полотне." },
+            { "k": "video", "label": "Видео", "type": "video", "nullable": true, "group": "media", "hint": "Идёт в окне товара без звука." },
+            { "k": "featured", "label": "Крупная карточка во вкладке «Все»", "type": "bool", "group": "show" },
+            { "k": "for", "label": "Кому подходит — для подбора подарка", "type": "checks", "group": "show", "options": [["mom", "Маме"], ["colleague", "Коллеге"], ["friend", "Другу"], ["kid", "Ребёнку"], ["self", "Себе"]] },
+            { "k": "wow", "label": "Показывать в подборе «Хочу удивить» (дорогой подарок)", "type": "bool", "group": "show" },
+            { "k": "gift", "label": "Почему это хороший подарок", "type": "text", "max": 90, "group": "show", "hint": "Одна строка в подборе подарка. Пусто — возьмём короткое описание." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "catalog", "group": "Магазин", "title": "Разделы каталога",
+      "blocks": [
+        {
+          "key": "categories", "title": "Разделы каталога", "type": "list", "min": 1, "max": 16, "itemLabel": "name", "add": "+ Добавить раздел",
+          "help": "Это цветные вкладки над товарами. Порядок здесь такой же, как на сайте. Раздел без товаров на сайте не показывается.",
+          "fields": [
+            { "k": "id", "type": "id" },
+            { "k": "name", "label": "Название", "type": "text", "max": 40, "required": true },
+            { "k": "tone", "label": "Цвет полотна", "type": "tone" }
+          ]
+        },
+        {
+          "key": "catalog", "title": "Тексты каталога", "type": "object",
+          "fields": [
+            { "k": "label", "label": "Маленькая надпись над заголовком", "type": "text", "max": 40 },
+            { "k": "title", "label": "Заголовок", "type": "text", "max": 40, "required": true },
+            { "k": "lead", "label": "Текст под заголовком", "type": "area", "max": 300 },
+            { "k": "all", "label": "Вкладка со всеми товарами", "type": "text", "max": 20, "required": true },
+            { "k": "more", "label": "Текст под каталогом", "type": "area", "max": 400, "hint": "Дальше сайт сам допишет «или напишите в WhatsApp или Max»." },
+            { "k": "msg", "label": "Готовое сообщение из этой ссылки", "type": "text", "max": 200 },
+            { "k": "howLabel", "label": "Окно товара: заголовок «Как купить»", "type": "text", "max": 40 },
+            { "k": "how", "label": "Окно товара: как купить", "type": "area", "max": 400 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "basket", "group": "Магазин", "title": "Корзина-сундук",
+      "blocks": [
+        {
+          "key": "builder", "title": "Корзина: «Собери кучтәнәч в сундук»", "type": "object",
+          "help": "Покупатель складывает гостинцы в сундук и отправляет список вам в WhatsApp или Max.",
+          "fields": [
+            { "k": "show", "label": "Показывать корзину на сайте", "type": "bool" },
+            { "k": "items", "label": "Что можно положить в сундук", "type": "products", "max": 60, "hint": "Нажмите на товар, чтобы добавить или убрать. Доступны товары с фото, которые не скрыты с сайта." },
+            {
+              "k": "kinds", "label": "Какие сундуки можно выбрать", "type": "list", "min": 1, "max": 8, "itemLabel": "label", "add": "+ Добавить сундук",
+              "fields": [
+                { "k": "name", "label": "Название в сообщении", "type": "text", "max": 40, "required": true },
+                { "k": "label", "label": "Надпись на кнопке выбора", "type": "text", "max": 50, "required": true },
+                { "k": "clip", "label": "Что показывать", "type": "select", "options": [["vip", "Ролик открытия: сундук VIP"], ["hanskiy", "Ролик открытия: Ханский"], ["gold", "Ролик открытия: Сөембикә (золотой)"], ["green", "Ролик открытия: зелёный"], ["photo", "Моё фото — без открытия"]] },
+                { "k": "photo", "label": "Фото", "type": "image", "nullable": true, "when": ["clip", "photo"], "hint": "Лучше вертикальное." },
+                { "k": "alt", "label": "Описание для незрячих", "type": "text", "max": 160 }
+              ]
+            },
+            { "k": "title", "label": "Заголовок", "type": "text", "max": 80, "required": true, "em": true },
+            { "k": "text", "label": "Текст под заголовком", "type": "area", "max": 400 },
+            { "k": "hint", "label": "Подсказка на сундуке", "type": "text", "max": 60 },
+            { "k": "open", "label": "Кнопка «открыть»", "type": "text", "max": 30, "required": true },
+            { "k": "close", "label": "Кнопка «закрыть»", "type": "text", "max": 30, "required": true },
+            { "k": "source", "label": "Мелкий текст под сундуком", "type": "text", "max": 160 },
+            { "k": "empty", "label": "Надпись, пока корзина пуста", "type": "text", "max": 60, "required": true },
+            { "k": "note", "label": "Примечание под кнопками", "type": "area", "max": 300 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chests", "group": "Магазин", "title": "Сундуки",
+      "blocks": [
+        {
+          "key": "chests", "title": "Размеры и цены сундуков", "type": "object",
+          "fields": [
+            {
+              "k": "rows", "label": "Строки таблицы", "type": "list", "max": 20, "itemLabel": "name", "add": "+ Добавить строку",
+              "hint": "Фото, размер и обе цены берутся из карточки товара — меняйте их во вкладке «Товары».",
+              "fields": [
+                { "k": "product", "label": "Товар", "type": "product", "required": true },
+                { "k": "name", "label": "Название в таблице", "type": "text", "max": 40, "required": true },
+                { "k": "note", "label": "Пояснение", "type": "text", "max": 120 },
+                { "k": "fits", "label": "Выделить: внутрь помещаются гостинцы", "type": "bool" }
+              ]
+            },
+            { "k": "label", "label": "Маленькая надпись над заголовком", "type": "text", "max": 60 },
+            { "k": "title", "label": "Заголовок", "type": "text", "max": 120, "required": true, "em": true },
+            { "k": "text", "label": "Пояснение о ценах", "type": "area", "max": 300 },
+            { "k": "terms", "label": "Сроки", "type": "list", "max": 8, "inline": true, "add": "+ Добавить строку", "hint": "Слова в *звёздочках* будут жирными.", "fields": [{ "k": "t", "label": "Строка", "type": "text", "max": 120, "required": true }] },
+            { "k": "stackImg", "label": "Фото «сундуки рядом»", "type": "image", "nullable": true },
+            { "k": "stackText", "label": "Подпись к нему", "type": "text", "max": 160 },
+            { "k": "liningImg", "label": "Фото обшивки", "type": "image", "nullable": true },
+            { "k": "liningText", "label": "Подпись к нему", "type": "text", "max": 160 },
+            { "k": "msg", "label": "Готовое сообщение с кнопок «Заказать»", "type": "area", "max": 300 }
+          ]
+        },
+        {
+          "key": "chest", "title": "Начало раздела «Сундуки»", "type": "object",
+          "fields": [
+            { "k": "label", "label": "Маленькая надпись над заголовком", "type": "text", "max": 60 },
+            { "k": "title", "label": "Заголовок", "type": "text", "max": 120, "required": true, "em": true },
+            { "k": "lead", "label": "Текст", "type": "area", "max": 600 },
+            { "k": "facts", "label": "Цены коротко", "type": "list", "max": 6, "inline": true, "add": "+ Добавить строку", "hint": "Эти цифры не связаны с товарами: поменяли цены сундуков — поправьте и здесь.", "fields": [{ "k": "t", "label": "Что", "type": "text", "max": 80, "required": true }, { "k": "v", "label": "Цена", "type": "text", "max": 60 }] },
+            { "k": "btn", "label": "Надпись на кнопке", "type": "text", "max": 40, "required": true },
+            { "k": "video", "label": "Видео слева", "type": "video", "nullable": true, "hint": "Вертикальное, без звука, по кругу." },
+            { "k": "videoAlt", "label": "Что на видео (для незрячих)", "type": "text", "max": 160 },
+            { "k": "bg", "label": "Видео на фоне", "type": "video", "nullable": true, "hint": "Идёт приглушённо позади раздела." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gift", "group": "Магазин", "title": "Подбор подарка",
+      "blocks": [
+        {
+          "key": "gift", "title": "Подбор подарка", "type": "object",
+          "help": "Гостинцы подбираются сами: по цене и по отметкам «Кому подходит» и «Хочу удивить» в карточке товара.",
+          "fields": [
+            { "k": "show", "label": "Показывать раздел на сайте", "type": "bool" },
+            { "k": "label", "label": "Маленькая надпись над заголовком", "type": "text", "max": 40 },
+            { "k": "title", "label": "Заголовок", "type": "text", "max": 80, "required": true, "em": true },
+            { "k": "lead", "label": "Текст", "type": "area", "max": 300 },
+            { "k": "q1", "label": "Первый вопрос", "type": "text", "max": 60, "required": true },
+            { "k": "who", "label": "Ответы", "type": "object", "row": true, "fields": [{ "k": "mom", "label": "1", "type": "text", "max": 30, "required": true }, { "k": "colleague", "label": "2", "type": "text", "max": 30, "required": true }, { "k": "friend", "label": "3", "type": "text", "max": 30, "required": true }, { "k": "kid", "label": "4", "type": "text", "max": 30, "required": true }, { "k": "self", "label": "5", "type": "text", "max": 30, "required": true }] },
+            { "k": "q2", "label": "Второй вопрос", "type": "text", "max": 60, "required": true },
+            { "k": "budget", "label": "Ответы", "type": "object", "row": true, "fields": [{ "k": "low", "label": "Недорого", "type": "text", "max": 30, "required": true }, { "k": "mid", "label": "Средний", "type": "text", "max": 30, "required": true }, { "k": "high", "label": "Удивить", "type": "text", "max": 30, "required": true }] },
+            { "k": "low", "label": "Недорого — до, ₽", "type": "num", "min": 1, "max": 1000000, "hint": "Поменяли сумму — поправьте и надпись выше." },
+            { "k": "mid", "label": "Средний — до, ₽", "type": "num", "min": 1, "max": 1000000 },
+            { "k": "empty", "label": "Текст, пока ничего не выбрано", "type": "area", "max": 200 },
+            { "k": "note", "label": "Примечание под кнопками", "type": "area", "max": 200 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hero", "group": "Страница", "title": "Первый экран",
+      "blocks": [
+        {
+          "key": "hero", "title": "Первый экран", "type": "object",
+          "fields": [
+            { "k": "hello", "label": "Приветствие", "type": "text", "max": 40 },
+            { "k": "title", "label": "Главный заголовок", "type": "text", "max": 80, "required": true, "em": true },
+            { "k": "lead", "label": "Текст под заголовком", "type": "area", "max": 300 },
+            { "k": "btn", "label": "Кнопка каталога", "type": "text", "max": 40, "required": true },
+            { "k": "link", "label": "Ссылка «Как дойти»", "type": "text", "max": 40, "required": true },
+            { "k": "facts", "label": "Короткие факты внизу", "type": "list", "max": 6, "inline": true, "add": "+ Добавить", "fields": [{ "k": "t", "label": "Факт", "type": "text", "max": 40, "required": true }] },
+            { "k": "photo", "label": "Фото для компьютера", "type": "image", "required": true, "hint": "Большое фото, лучше от 2000 точек в ширину. Слева его закрывает панель с текстом." },
+            { "k": "photoMobile", "label": "Фото для телефона", "type": "image", "nullable": true, "hint": "Вертикальное. Пусто — возьмём фото для компьютера." },
+            { "k": "alt", "label": "Что на фото (для незрячих и поисковиков)", "type": "area", "max": 250 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hall", "group": "Страница", "title": "Зал",
+      "blocks": [
+        {
+          "key": "hall", "title": "Прогулка по дому", "type": "object",
+          "fields": [
+            { "k": "show", "label": "Показывать раздел на сайте", "type": "bool" },
+            { "k": "label", "label": "Маленькая надпись над заголовком", "type": "text", "max": 40 },
+            { "k": "title", "label": "Заголовок", "type": "text", "max": 80, "required": true, "em": true },
+            { "k": "lead", "label": "Текст", "type": "area", "max": 400 },
+            { "k": "photo", "label": "Фото зала с точками", "type": "image", "required": true, "hint": "После замены фото переставьте точки ниже." },
+            { "k": "alt", "label": "Что на фото (для незрячих)", "type": "area", "max": 250 },
+            {
+              "k": "zones", "label": "Точки на фото", "type": "zones", "photo": "photo", "min": 1, "max": 8, "itemLabel": "title", "add": "+ Добавить точку",
+              "hint": "Перетащите номер на фото туда, где стоит эта полка.",
+              "fields": [
+                { "k": "title", "label": "Название", "type": "text", "max": 50, "required": true },
+                { "k": "note", "label": "Подпись в списке справа", "type": "text", "max": 120 },
+                { "k": "text", "label": "Текст в окошке у точки", "type": "area", "max": 250 },
+                { "k": "cat", "label": "Какой раздел каталога открывать", "type": "category", "required": true },
+                { "k": "x", "type": "num", "min": 2, "max": 98 },
+                { "k": "y", "type": "num", "min": 2, "max": 98 }
+              ]
+            },
+            { "k": "pledgeLabel", "label": "Блок с бирками: маленькая надпись", "type": "text", "max": 40 },
+            { "k": "pledge", "label": "Блок с бирками: крупная фраза", "type": "area", "max": 300, "em": true },
+            { "k": "tags", "label": "Бирки", "type": "list", "max": 6, "inline": true, "add": "+ Добавить бирку", "fields": [{ "k": "t", "label": "Крупно", "type": "text", "max": 40, "required": true }, { "k": "v", "label": "Мелко", "type": "text", "max": 60 }] },
+            { "k": "ribbonTitle", "label": "Лента фото: заголовок", "type": "text", "max": 80 },
+            { "k": "ribbonHint", "label": "Лента фото: подсказка", "type": "text", "max": 80 },
+            { "k": "ribbon", "label": "Лента фото", "type": "list", "max": 30, "grid": true, "itemLabel": "caption", "add": "+ Добавить фото", "fields": [{ "k": "img", "label": "Фото", "type": "image", "required": true }, { "k": "caption", "label": "Подпись", "type": "text", "max": 160 }] }
+          ]
+        },
+        {
+          "key": "sketch", "title": "Эскиз и зал", "type": "object",
+          "fields": [
+            { "k": "show", "label": "Показывать блок на сайте", "type": "bool" },
+            { "k": "label", "label": "Маленькая надпись над заголовком", "type": "text", "max": 60 },
+            { "k": "title", "label": "Заголовок", "type": "text", "max": 120, "required": true, "em": true },
+            { "k": "text", "label": "Текст", "type": "area", "max": 400 },
+            { "k": "before", "label": "Фото «до»", "type": "image", "required": true },
+            { "k": "beforeTag", "label": "Подпись на нём", "type": "text", "max": 20 },
+            { "k": "beforeAlt", "label": "Что на нём (для незрячих)", "type": "text", "max": 200 },
+            { "k": "after", "label": "Фото «после»", "type": "image", "required": true },
+            { "k": "afterTag", "label": "Подпись на нём", "type": "text", "max": 20 },
+            { "k": "afterAlt", "label": "Что на нём (для незрячих)", "type": "text", "max": 200 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "treat", "group": "Страница", "title": "Угощение",
+      "blocks": [
+        {
+          "key": "treat", "title": "Угощение", "type": "object",
+          "fields": [
+            { "k": "show", "label": "Показывать раздел на сайте", "type": "bool" },
+            { "k": "label", "label": "Маленькая надпись над заголовком", "type": "text", "max": 40 },
+            { "k": "title", "label": "Заголовок", "type": "text", "max": 80, "required": true, "em": true },
+            { "k": "lead", "label": "Текст", "type": "area", "max": 300 },
+            {
+              "k": "scenes", "label": "Сцены", "type": "list", "min": 1, "max": 6, "itemLabel": "title", "add": "+ Добавить сцену", "hint": "Красивее всего смотрятся три.",
+              "fields": [
+                { "k": "img", "label": "Фото", "type": "image", "required": true, "hint": "Вертикальное." },
+                { "k": "title", "label": "Заголовок", "type": "text", "max": 80, "required": true },
+                { "k": "text", "label": "Текст", "type": "area", "max": 250 },
+                { "k": "alt", "label": "Что на фото (для незрячих)", "type": "text", "max": 200 }
+              ]
+            },
+            { "k": "line", "label": "Последняя фраза", "type": "area", "max": 200, "em": true },
+            { "k": "quotes", "label": "Слова гостей на бирках", "type": "list", "max": 6, "itemLabel": "text", "add": "+ Добавить", "hint": "Кавычки сайт поставит сам.", "fields": [{ "k": "text", "label": "Что сказали", "type": "area", "max": 200, "required": true }, { "k": "author", "label": "Кто", "type": "text", "max": 40, "required": true }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reviews", "group": "Страница", "title": "Отзывы",
+      "blocks": [
+        {
+          "key": "reviews", "title": "Отзывы", "type": "object",
+          "help": "Отзывы бегут двумя лентами. Берите настоящие слова гостей.",
+          "fields": [
+            { "k": "show", "label": "Показывать раздел на сайте", "type": "bool" },
+            { "k": "label", "label": "Маленькая надпись над заголовком", "type": "text", "max": 40 },
+            { "k": "title", "label": "Заголовок", "type": "text", "max": 80, "required": true, "em": true },
+            { "k": "items", "label": "Отзывы", "type": "list", "max": 60, "itemLabel": "text", "add": "+ Добавить отзыв", "hint": "Кавычки сайт поставит сам.", "fields": [{ "k": "text", "label": "Отзыв", "type": "area", "max": 260, "required": true }, { "k": "author", "label": "Кто написал", "type": "text", "max": 40, "required": true }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contacts", "group": "Сайт", "title": "Контакты и часы",
+      "blocks": [
+        { "key": "hours", "title": "Часы работы", "type": "hours", "help": "По ним сайт сам пишет «Открыто до 19:00» или «Сейчас закрыто» — везде сразу." },
+        {
+          "key": "contacts", "title": "Контакты", "type": "object",
+          "help": "Меняете здесь — меняется во всех местах сайта.",
+          "fields": [
+            { "k": "phone", "label": "Телефон", "type": "tel", "required": true },
+            { "k": "phone2", "label": "Второй телефон", "type": "tel" },
+            { "k": "whatsapp", "label": "Номер WhatsApp", "type": "tel", "hint": "Пусто — тот же, что основной." },
+            { "k": "max", "label": "Max: ссылка на личный чат магазина", "type": "url", "max": 300, "hint": "В приложении Max: профиль → «Поделиться». Начинается с https://max.ru/u/" },
+            { "k": "telegram", "label": "Telegram: ссылка на чат", "type": "url", "max": 200, "hint": "В ссылке стоит номер телефона: поменяли телефон — поправьте и здесь. Пусто — ссылки не будет." },
+            { "k": "maxChannel", "label": "Канал в Max", "type": "url", "max": 300 },
+            { "k": "tgChannel", "label": "Канал в Telegram", "type": "url", "max": 200 },
+            { "k": "vk", "label": "ВКонтакте", "type": "url", "max": 200 },
+            { "k": "city", "label": "Город", "type": "text", "max": 40, "required": true },
+            { "k": "street", "label": "Улица и дом", "type": "text", "max": 100, "required": true, "hint": "При переезде картинку карты на сайте должен заменить разработчик: на ней отмечен нынешний адрес." },
+            { "k": "route", "label": "Ссылка «Построить маршрут»", "type": "url", "max": 400, "required": true },
+            { "k": "mapOid", "label": "Номер организации в Яндекс Картах", "type": "text", "max": 20, "digits": true, "hint": "Цифры в конце ссылки на вашу карточку. Нужен для живой карты." }
+          ]
+        },
+        {
+          "key": "visit", "title": "Раздел «Как дойти»", "type": "object",
+          "fields": [
+            { "k": "label", "label": "Маленькая надпись над адресом", "type": "text", "max": 40 },
+            { "k": "way", "label": "Как добраться", "type": "area", "max": 300 },
+            { "k": "photo", "label": "Фото вывески", "type": "image", "required": true, "hint": "Широкое." },
+            { "k": "caption", "label": "Подпись под фото", "type": "text", "max": 120 },
+            { "k": "tags", "label": "Удобства", "type": "list", "max": 14, "inline": true, "add": "+ Добавить", "fields": [{ "k": "t", "label": "Удобство", "type": "text", "max": 40, "required": true }] },
+            { "k": "msg", "label": "Начало сообщения в Max из этого раздела", "type": "text", "max": 160 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "general", "group": "Сайт", "title": "Меню, подвал, поиск",
+      "blocks": [
+        {
+          "key": "brand", "title": "Название и логотип", "type": "object",
+          "fields": [
+            { "k": "name", "label": "Название магазина", "type": "text", "max": 60, "required": true },
+            { "k": "header", "label": "Название в шапке", "type": "area", "max": 60, "required": true, "hint": "Две строки — каждая с новой строки." },
+            { "k": "logo", "label": "Логотип", "type": "image", "required": true, "hint": "Лучше PNG с прозрачным фоном." }
+          ]
+        },
+        {
+          "key": "nav", "title": "Меню", "type": "object",
+          "fields": [
+            { "k": "katalog", "label": "Каталог", "type": "text", "max": 20, "required": true },
+            { "k": "sunduki", "label": "Сундуки", "type": "text", "max": 20, "required": true },
+            { "k": "podarok", "label": "Подарки", "type": "text", "max": 20, "required": true },
+            { "k": "doyti", "label": "Как дойти", "type": "text", "max": 20, "required": true },
+            { "k": "ugoshchenie", "label": "Угощение", "type": "text", "max": 20, "required": true },
+            { "k": "write", "label": "Кнопка в шапке", "type": "text", "max": 20, "required": true }
+          ]
+        },
+        {
+          "key": "footer", "title": "Подвал", "type": "object",
+          "fields": [
+            { "k": "wish", "label": "Пожелание по-татарски", "type": "text", "max": 80, "required": true },
+            { "k": "wishRu", "label": "Перевод", "type": "text", "max": 100 },
+            { "k": "brandText", "label": "Строка о других услугах", "type": "text", "max": 200, "hint": "Пусто — строки не будет." },
+            { "k": "brandName", "label": "Ссылка в этой строке: надпись", "type": "text", "max": 60 },
+            { "k": "brandLink", "label": "Ссылка в этой строке: адрес", "type": "url", "max": 200 },
+            { "k": "copy", "label": "Самая нижняя строка", "type": "text", "max": 120, "hint": "Знак © и год сайт поставит сам." }
+          ]
+        },
+        {
+          "key": "seo", "title": "Поиск и ссылки в мессенджерах", "type": "object",
+          "fields": [
+            { "k": "title", "label": "Заголовок в поиске и на вкладке браузера", "type": "text", "max": 120, "required": true },
+            { "k": "description", "label": "Описание в поиске", "type": "area", "max": 320, "required": true },
+            { "k": "ogText", "label": "Текст, когда ссылку отправляют в мессенджере", "type": "area", "max": 250 },
+            { "k": "image", "label": "Картинка к ссылке в мессенджере", "type": "image", "required": true, "hint": "Горизонтальная, 1200×630." },
+            { "k": "url", "label": "Адрес сайта", "type": "url", "max": 120, "hint": "Например, https://dom-kazan.ru — нужен, чтобы картинка к ссылке открывалась в мессенджерах." }
+          ]
+        }
+      ]
+    }
+  ]
+}

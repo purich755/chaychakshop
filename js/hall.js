@@ -4,13 +4,7 @@
   var DD = window.DD;
   var $ = DD.$, $$ = DD.$$;
 
-  var ZONES = {
-    tea: { title: 'Чай и травы', text: 'Стеллажи слева: «Чай Богатых Татар», прессованный казанский, синий чай, сбитень.' },
-    sweets: { title: 'Чак-чак и сладости', text: 'Прилавок в центре — горы свежего чак-чака. Здесь же и дают попробовать.' },
-    drinks: { title: 'Квас и напитки', text: 'Холодильник справа: казанский домашний квас — берите холодным.' },
-    souvenirs: { title: 'Сувениры', text: 'Котики с эчпочмаком, вышитые магниты, тарелки и шоперы.' },
-    chests: { title: 'Сундуки', text: 'Внизу у стены — сундуки ручной чеканки, золотые и зелёные.' },
-  };
+  var ZONES = DD.site.zones || []; // точки по порядку: { cat, title, text }
 
   /* ---------- бутоны ---------- */
   function buds() {
@@ -62,7 +56,7 @@
     card.addEventListener('mouseenter', function () { clearTimeout(hideT); });
     card.addEventListener('mouseleave', function () { hide(400); });
     go.addEventListener('click', function () {
-      var zone = cur;
+      var zone = ZONES[cur].cat;
       hide();
       // фильтр мгновенно: каталог сразу получает итоговую высоту, и прокрутка не промахивается
       if (DD.catalog) DD.catalog.filter(zone, { instant: true });
@@ -129,13 +123,7 @@
   }
 
   /* ---------- лайтбокс ---------- */
-  var SHOTS = [
-    ['img/hall/hall-counter.webp', 'Прилавок с чак-чаком, за ним голубое полотно'],
-    ['img/hall/hall-shelf.webp', 'Стеллаж: игрушки, чай, мёд, урбеч и шоперы'],
-    ['img/hall/hall-shelf-2.webp', 'Второй стеллаж с чаем и сувенирами'],
-    ['img/hall/hall-evening.webp', 'Зал вечером — на окне гирлянда'],
-    ['img/polotna/hero-polotno.webp', 'Голубое полотно с орнаментом — висит у стены в зале'],
-  ];
+  var SHOTS = DD.site.shots || []; // [файл, подпись]
   function lightbox() {
     var lb = $('[data-lightbox]');
     if (!lb) return;
